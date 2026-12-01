@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Manrope,sans-serif}
+.c{width:1080px;height:1920px;position:relative;overflow:hidden;margin-bottom:20px;color:#f7ece0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:300px 110px 420px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(6px) saturate(.85);transform:scale(1.06)}
+.ov{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(30,20,12,.55) 0%,rgba(20,13,8,.82) 75%)}
+.warm .ov{background:radial-gradient(ellipse at 50% 46%,rgba(40,24,12,.5) 0%,rgba(30,18,10,.8) 75%)}
+.c>*:not(.bg):not(.ov){position:relative;z-index:2}
+.label{font-size:28px;letter-spacing:.2em;text-transform:uppercase;color:#d9bfa4;font-weight:600;margin-bottom:46px}
+.q{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:100px;line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.q::before{content:"«";color:#e8a873}.q::after{content:"»";color:#e8a873}
+.h{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:96px;line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.h em{font-style:italic;font-weight:500;color:#f0b77c}
+.sub{font-size:40px;line-height:1.45;color:#f1e2d2;margin-top:40px;font-weight:500}
+.line{width:120px;height:2px;background:#f0b77c;margin:48px auto}
+.info{font-size:40px;line-height:1.6;color:#f6e8d8}
+.info b{color:#f0b77c;font-weight:600}
+.btn{margin-top:56px;padding:30px 52px;border-radius:60px;background:#f6e6d3;color:#3b2c22;font-size:36px;font-weight:600;line-height:1.3}
+</style></head><body>
+
+<section class="c"><img class="bg" src="cabin.jpg"><div class="ov"></div>
+  <div class="label">Під одним постом жінки відповіли</div>
+  <div class="h">Що найважче,<br>коли ти <em>далеко від&nbsp;дому?</em></div>
+</section>
+
+<script>
+const phrases=["Самотність","Мовний бар’єр","Почати все з&nbsp;нуля","Вчити мову з&nbsp;нуля в&nbsp;50+","Близькі далеко, в&nbsp;Україні","Свята без рідних","Немає справжніх подруг поруч","Я ні тут, ні&nbsp;там","Мені нема куди повертатися","Почуття провини","Незрозуміле майбутнє","Тягнути все самій і&nbsp;забути про себе"];
+const ref=document.currentScript;
+phrases.forEach(p=>{const s=document.createElement('section');s.className='c';
+  s.innerHTML=`<img class="bg" src="fern.jpg" style="object-position:50% 35%"><div class="ov"></div><div class="q">${p}</div>`;
+  ref.parentNode.insertBefore(s,ref)});
+</script>
+
+<section class="c warm"><img class="bg" src="candles.jpg"><div class="ov"></div>
+  <div class="h">Знайомо?</div>
+  <div class="line"></div>
+  <div class="h" style="font-size:110px"><em>Ти не одна.</em></div>
+</section>
+
+<section class="c warm"><img class="bg" src="candles.jpg"><div class="ov"></div>
+  <div class="h" style="font-size:120px">Дихай.<br>Відчувай.<br><em>Живи.</em></div>
+  <div class="sub">Онлайн-група підтримки, відновлення, самопізнання та&nbsp;розвитку для&nbsp;жінок</div>
+</section>
+
+<section class="c warm"><img class="bg" src="candles.jpg"><div class="ov"></div>
+  <div class="h" style="font-size:84px">Відкритий<br>ефір-<em>знайомство</em></div>
+  <div class="info" style="margin-top:36px"><b>18 грудня</b>, 19:00 за Києвом, Zoom</div>
+  <div class="line" style="margin:40px auto"></div>
+  <div class="info">Початок роботи — <b>8 січня</b><br>по п’ятницях о 19:00, раз на два тижні</div>
+  <div class="btn">Звертайтесь у&nbsp;директ<br>за додатковою інформацією</div>
+</section>
+</body></html>
