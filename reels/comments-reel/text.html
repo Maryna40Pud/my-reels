@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=Lora:ital,wght@1,500&family=Neucha&family=Marck+Script&family=Playfair+Display:ital,wght@0,500;1,500&family=Bad+Script&family=Comfortaa:wght@500&family=Montserrat:wght@500&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:transparent;font-family:Manrope,sans-serif}
@@ -22,7 +22,25 @@ html,body{background:transparent;font-family:Manrope,sans-serif}
 <script>
 const phrases=["Самотність","Мовний бар’єр","У&nbsp;45 починати все з&nbsp;початку","Близькі далеко","У&nbsp;мене немає сил виїхати","Свята без рідних","Я не можу кинути свою сім’ю","Немає справжніх подруг поруч","Не можу дивитися, як нищать мою країну","Я ні тут, ні&nbsp;там","Мені страшно втратити останнє","Мені нема куди повертатися","Почуття провини","Я завмерла&nbsp;— і&nbsp;тепер хворію","Незрозуміле майбутнє","Тягнути все самій і&nbsp;забути про себе…"];
 const ref=document.currentScript;
-phrases.forEach(p=>{const s=document.createElement('section');s.className='c';s.innerHTML=`<div class="q">${p}</div>`;ref.parentNode.insertBefore(s,ref)});
+const looks=[
+ ["Cormorant Garamond",104,"italic",500,"#f7ece0"],
+ ["Caveat",118,"normal",700,"#f4c38f"],
+ ["Montserrat",84,"normal",500,"#e9d6c6"],
+ ["Marck Script",104,"normal",400,"#f2b5a5"],
+ ["Lora",86,"italic",500,"#d8e2c8"],
+ ["Neucha",96,"normal",400,"#f6e3b4"],
+ ["Playfair Display",86,"normal",500,"#f7ece0"],
+ ["Bad Script",88,"normal",400,"#e8c5d8"],
+ ["Comfortaa",82,"normal",500,"#cfe0e6"],
+ ["Caveat",118,"normal",500,"#f7ece0"],
+ ["Playfair Display",86,"italic",500,"#f0b77c"],
+ ["Marck Script",104,"normal",400,"#e9d6c6"],
+ ["Montserrat",84,"normal",500,"#f4c38f"],
+ ["Neucha",96,"normal",400,"#f2b5a5"],
+ ["Lora",86,"italic",500,"#cfe0e6"],
+ ["Bad Script",90,"normal",400,"#f6e3b4"]];
+phrases.forEach((p,i)=>{const [ff,fs,st,fw,col]=looks[i%looks.length];const s=document.createElement('section');s.className='c';
+  s.innerHTML=`<div class="q" style="font-family:'${ff}';font-size:${fs}px;font-style:${st};font-weight:${fw};color:${col}">${p}</div>`;ref.parentNode.insertBefore(s,ref)});
 </script>
 <section class="c">
   <div class="h">Знайомо?</div>
@@ -33,11 +51,14 @@ phrases.forEach(p=>{const s=document.createElement('section');s.className='c';s.
   <div class="h" style="font-size:120px">Дихай.<br>Відчувай.<br><em>Живи.</em></div>
   <div class="sub">Онлайн-група підтримки, відновлення, самопізнання та&nbsp;розвитку для&nbsp;жінок</div>
 </section>
-<section class="c">
-  <div class="h" style="font-size:84px">Відкритий<br>ефір-<em>знайомство</em></div>
-  <div class="info" style="margin-top:36px"><b>18 грудня</b>, 19:00 за Києвом, Zoom</div>
-  <div class="line" style="margin:40px auto"></div>
-  <div class="info">Початок роботи — <b>8 січня</b><br>по п’ятницях о 19:00, раз на два тижні</div>
-  <div class="btn">Звертайтесь у&nbsp;директ<br>за додатковою інформацією</div>
+<section class="c" style="padding:240px 80px 380px">
+  <div class="h" style="font-size:118px">Відкритий<br>ефір-<em>знайомство</em></div>
+  <div style="margin-top:50px;padding:40px 70px;border:3px solid #f0b77c;border-radius:40px;background:rgba(30,18,10,.45)">
+    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:150px;line-height:1;color:#f0b77c;text-shadow:0 3px 24px rgba(0,0,0,.8)">18 грудня</div>
+    <div style="font-size:66px;font-weight:800;color:#fff4e6;margin-top:18px;text-shadow:0 2px 14px rgba(0,0,0,.8)">о 19:00 <span style="font-weight:500;font-size:44px">за Києвом</span></div>
+    <div style="font-size:38px;font-weight:600;color:#ecd2b8;margin-top:10px;letter-spacing:.15em">ZOOM</div>
+  </div>
+  <div class="info" style="margin-top:46px;font-size:38px">Початок роботи — <b>8 січня</b><br>по п’ятницях о 19:00, раз на два тижні</div>
+  <div class="btn" style="margin-top:44px">Звертайтесь у&nbsp;директ<br>за додатковою інформацією</div>
 </section>
 </body></html>
