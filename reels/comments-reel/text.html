@@ -9,7 +9,6 @@ html,body{background:transparent;font-family:Manrope,sans-serif}
 .label{font-size:28px;letter-spacing:.2em;text-transform:uppercase;color:#ecd2b8;font-weight:600;margin-bottom:46px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .q,.h{font-family:"Cormorant Garamond",serif;line-height:1.1;text-shadow:0 3px 24px rgba(0,0,0,.85),0 0 60px rgba(0,0,0,.5)}
 .q{font-weight:500;font-style:italic;font-size:104px}
-.q::before{content:"«";color:#f0b77c}.q::after{content:"»";color:#f0b77c}
 .h{font-weight:600;font-size:96px}
 .h em{font-style:italic;font-weight:500;color:#f0b77c}
 .sub{font-size:40px;line-height:1.45;color:#f6e8d8;margin-top:40px;font-weight:500;text-shadow:0 2px 14px rgba(0,0,0,.8)}
@@ -20,12 +19,8 @@ html,body{background:transparent;font-family:Manrope,sans-serif}
 </style></head><body>
 <section class="c vig" id="vig"></section>
 
-<section class="c">
-  <div class="label">Під одним постом жінки відповіли</div>
-  <div class="h">Що найважче,<br>коли ти <em>далеко від&nbsp;дому?</em></div>
-</section>
 <script>
-const phrases=["Самотність","Мовний бар’єр","Почати все з&nbsp;нуля","Вчити мову з&nbsp;нуля в&nbsp;50+","Близькі далеко, в&nbsp;Україні","Свята без рідних","Немає справжніх подруг поруч","Я ні тут, ні&nbsp;там","Мені нема куди повертатися","Почуття провини","Незрозуміле майбутнє","Тягнути все самій і&nbsp;забути про себе"];
+const phrases=["Самотність","Мовний бар’єр","У&nbsp;45 починати все з&nbsp;початку","Близькі далеко","У&nbsp;мене немає сил виїхати","Свята без рідних","Я не можу кинути свою сім’ю","Немає справжніх подруг поруч","Не можу дивитися, як нищать мою країну","Я ні тут, ні&nbsp;там","Мені страшно втратити останнє","Мені нема куди повертатися","Почуття провини","Я завмерла&nbsp;— і&nbsp;тепер хворію","Незрозуміле майбутнє","Тягнути все самій і&nbsp;забути про себе…"];
 const ref=document.currentScript;
 phrases.forEach(p=>{const s=document.createElement('section');s.className='c';s.innerHTML=`<div class="q">${p}</div>`;ref.parentNode.insertBefore(s,ref)});
 </script>

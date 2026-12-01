@@ -1,19 +1,19 @@
 """Build the comments reel: video/photo backgrounds + timed text overlays + piano.
 
 Text PNGs come from text.html (t-00 is the vignette, t-01.. are cards).
-Usage: python3 build.py <piano.wav>
+Usage: python3 build.py <audio.wav>  (rain + fire ambience)
 """
 import subprocess, sys
 
 FADE = 0.6       # background crossfade
 TF = 0.35        # text fade in/out
-cards = [3.0] + [2.2] * 12 + [3.0, 3.4, 5.6]   # durations of text cards
+cards = [1.9] * 16 + [2.8, 3.2, 5.4]   # durations of text cards
 starts = [sum(cards[:i]) for i in range(len(cards))]
 TOTAL = sum(cards)
 
 # background segments: (source, card index where it starts, source start time)
-segs = [("road.mp4", 0, 0.5), ("woman.jpg", 1, 0), ("clouds.mp4", 4, 2),
-        ("hands1.mp4", 8, 1), ("hands2.mp4", 11, 0), ("candles.jpg", 13, 0)]
+segs = [("road.mp4", 0, 0.5), ("woman.jpg", 3, 0), ("clouds.mp4", 6, 2),
+        ("hands1.mp4", 10, 1), ("hands2.mp4", 13, 0), ("candles.jpg", 16, 0)]
 bounds = [starts[c] for _, c, _ in segs] + [TOTAL]
 
 grade = "eq=saturation=0.8:brightness=-0.04,colorbalance=rs=0.05:bs=-0.05:rm=0.03:bm=-0.03"
@@ -54,7 +54,7 @@ f.append(f"[{last}]format=yuv420p[vout]")
 piano = sys.argv[1]
 inputs += ["-i", piano]
 aidx = n_bg + 1 + len(cards)
-f.append(f"[{aidx}:a]atrim=duration={TOTAL:.3f},loudnorm=I=-18:TP=-2:LRA=9,afade=t=out:st={TOTAL-3.5:.3f}:d=3.5[a]")
+f.append(f"[{aidx}:a]atrim=duration={TOTAL:.3f},loudnorm=I=-20:TP=-2:LRA=7,afade=t=out:st={TOTAL-3.5:.3f}:d=3.5[a]")
 
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs +
                ["-filter_complex", ";".join(f), "-map", "[vout]", "-map", "[a]", "-t", f"{TOTAL:.3f}",
