@@ -12,13 +12,15 @@ starts = [sum(cards[:i]) for i in range(len(cards))]
 TOTAL = sum(cards)
 
 # background segments: (source, card index where it starts, source start time)
-segs = [("road.mp4", 0, 0.5), ("woman.jpg", 3, 0), ("clouds.mp4", 6, 2),
-        ("hands1.mp4", 10, 1), ("hands2.mp4", 13, 0), ("candles.jpg", 16, 0)]
-bounds = [starts[c] for _, c, _ in segs] + [TOTAL]
+# optional 4th value: playback speed (<1 = slower)
+segs = [("clouds.mp4", 0, 0), ("hands1.mp4", 3, 1), ("clouds.mp4", 6, 9),
+        ("hands2.mp4", 9, 0), ("hands1.mp4", 12, 10), ("road.mp4", 16, 0, 0.85)]
+bounds = [starts[s[1]] for s in segs] + [TOTAL]
 
 grade = "eq=saturation=0.8:brightness=-0.04,colorbalance=rs=0.05:bs=-0.05:rm=0.03:bm=-0.03"
 inputs, f = [], []
-for i, (src, _, ss) in enumerate(segs):
+for i, seg in enumerate(segs):
+    src, _, ss = seg[:3]; speed = seg[3] if len(seg) > 3 else 1.0
     a = bounds[i] - (FADE / 2 if i else 0)
     b = bounds[i + 1] + (FADE / 2 if i < len(segs) - 1 else 0)
     L = b - a
@@ -30,8 +32,8 @@ for i, (src, _, ss) in enumerate(segs):
                  f"zoompan=z='1+0.06*on/{fr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
                  f"{grade},format=yuv420p,setsar=1[b{i}]")
     else:
-        inputs += ["-ss", str(ss), "-t", f"{L:.3f}", "-i", f"bg/{src}"]
-        f.append(f"[{i}:v]fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+        inputs += ["-ss", str(ss), "-t", f"{L*speed+0.1:.3f}", "-i", f"bg/{src}"]
+        f.append(f"[{i}:v]setpts=PTS/{speed},fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
                  f"trim=duration={L:.3f},setpts=PTS-STARTPTS,{grade},format=yuv420p,setsar=1[b{i}]")
 last = "b0"
 for i in range(1, len(segs)):
