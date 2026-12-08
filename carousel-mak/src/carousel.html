@@ -101,7 +101,7 @@ body{background:#999;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
 .cta .wash{background:linear-gradient(180deg,rgba(250,244,232,0) 20%,rgba(250,244,232,.55) 48%,rgba(250,244,232,.9) 70%)}
 .cta .trio{left:0;right:0;top:70px;height:420px;z-index:4}
 .cta .trio img{position:absolute;width:200px}
-.cta .panel{left:70px;right:70px;top:560px;padding:46px 50px 42px;text-align:center;z-index:5}
+.cta .panel{left:70px;right:70px;top:720px;padding:46px 50px 42px;text-align:center;z-index:5}
 .cta .panel .title{font-size:72px;text-transform:none;letter-spacing:0}
 .cta .panel p{font-weight:600;font-size:32px;line-height:1.4;margin-top:18px;color:var(--ink2)}
 .cta .panel p b{color:var(--rose);font-weight:800}
@@ -167,14 +167,9 @@ body{background:#999;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
     <img class="realcard" src="assets/openHQ_2.jpg" style="left:440px;top:30px;z-index:2">
   </div>
   <div class="panel frost">
-    <div class="title">Як тобі практика? <span class="emoji" style="font-size:58px">🥰</span></div>
+    <div class="title">Як тобі практика?</div>
     <p>Поділися в коментарях <b>цифрою ресурсної карти №3</b> або одним словом — що вдалося відчути?
       <strong>Став лайк і підписуйся <span class="emoji">👇</span></strong></p>
-  </div>
-  <div class="actions">
-    <div class="a1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>коментар</div>
-    <div class="a2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>лайк</div>
-    <div class="a3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>підписка</div>
   </div>
 </section>
 
@@ -229,7 +224,7 @@ const D={
  quest:()=>garland(30,36)+snow(6,[20,1150,190,1320])+snow(6,[890,1150,1060,1320])+sparkles([[1000,1150,1.2],[80,1200,.9]]),
  choice:()=>garland(26,30)+snow(30,[20,300,1060,1330],.55)+sparkles([[548,812,0]]),
  single:()=>garland(30,34)+snow(14,[40,90,1040,170])+snow(10,[40,1180,460,1320])+sparkles([[470,1150,1,'#fff'],[1030,190,1.1],[490,240,.7]]),
- cta:()=>garland(30,34)+snow(16,[40,90,1040,520])+sparkles([[150,430,1.1],[940,420,1.0,'#fff']]),
+ cta:()=>garland(30,34)+snow(6,[30,100,190,600])+snow(6,[890,100,1050,600])+snow(8,[60,1100,1020,1290])+sparkles([[150,430,1.1],[940,420,1.0,'#fff']]),
 };
 const ALL=[...document.querySelectorAll('section.slide')];
 ALL.forEach((s,i)=>{
