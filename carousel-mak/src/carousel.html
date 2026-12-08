@@ -78,7 +78,8 @@ body{background:#999;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
 .choice .foot{left:0;right:0;bottom:66px;text-align:center;z-index:5;font-family:Caveat;font-size:44px;color:#FFF3DC;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 
 /* ---------- 4–11. single card: text left, card right ---------- */
-.single .wash{background:linear-gradient(90deg,rgba(250,244,232,.9) 0%,rgba(250,244,232,.72) 45%,rgba(250,244,232,.35) 100%)}
+.slide.single{background:#FFFFFF}
+.single .wash{background:none}
 .single .text{left:50px;top:140px;width:408px;z-index:5}
 .single .kicker{font-size:22px}
 .single .big{font-family:Cormorant;font-weight:700;font-size:200px;line-height:.8;color:var(--gold);margin-top:14px;
@@ -87,10 +88,10 @@ body{background:#999;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
 .single .rule{width:90px;height:3px;background:var(--gold2);margin:26px 0 24px;border-radius:2px}
 .single .text p{font-weight:600;font-size:32px;line-height:1.42;color:var(--ink2)}
 .single .text p.ask{margin-top:20px;font-family:Caveat;font-weight:700;font-size:46px;line-height:1.12;color:var(--rose)}
-.single .halo{right:-60px;top:160px;width:760px;height:1060px;z-index:3;background:radial-gradient(ellipse at center,rgba(255,236,190,.85),rgba(255,236,190,0) 65%)}
+.single .halo{right:-60px;top:160px;width:760px;height:1060px;z-index:3;background:none}
 .single .solo{right:34px;top:224px;width:544px;z-index:4}
 .single .solo img{width:544px;height:878px;object-fit:cover;display:block;border-radius:20px;
-  box-shadow:0 0 0 8px #FBF5EA, 0 30px 60px rgba(60,40,20,.38), 0 6px 14px rgba(60,40,20,.25)}
+  box-shadow:0 18px 40px rgba(60,40,20,.16), 0 3px 8px rgba(60,40,20,.12)}
 .bg-candles{background-image:url(assets/blur_candles.jpg)}
 .bg-linen{background-image:url(assets/blur_linen.jpg)}
 .bg-fire{background-image:url(assets/blur_fire.jpg)}
@@ -190,7 +191,7 @@ const CARDS=[
  {t:'Твоя відповідь — у тобі',bg:'candles',p:'Що ця картинка говорить саме тобі? Чи впізнаєш у ній щось своє?',a:'Довірся собі'},
 ];
 document.getElementById('singles').outerHTML=CARDS.map((c,i)=>`
-<section class="slide single bg-${c.bg}" data-deco="single">
+<section class="slide single" data-deco="single">
   <div class="wash"></div>
   <div class="halo"></div>
   <div class="text">
