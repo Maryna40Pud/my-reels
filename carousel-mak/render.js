@@ -1,4 +1,4 @@
-// Renders each <section class="slide"> of src/carousel.html to slides/NN.png (1080x1350)
+// Renders every <section class="slide"> of src/carousel.html to slides/NN.png (1080x1350)
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
@@ -7,8 +7,11 @@ const path = require('path');
   await p.goto('file://' + path.join(__dirname, 'src/carousel.html'));
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
-  for (let i = 1; i <= 5; i++) {
-    await p.locator('#s' + i).screenshot({ path: path.join(__dirname, `slides/0${i}.png`) });
+  const slides = p.locator('section.slide');
+  const n = await slides.count();
+  for (let i = 0; i < n; i++) {
+    await slides.nth(i).screenshot({ path: path.join(__dirname, `slides/${String(i + 1).padStart(2, '0')}.png`) });
   }
   await b.close();
+  console.log(n + ' slides');
 })();

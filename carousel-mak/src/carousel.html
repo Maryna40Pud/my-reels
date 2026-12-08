@@ -30,7 +30,7 @@ body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
 .serif{font-family:Cormorant,serif}
 .title,.num,.q .n,.q h3,.foot.serif-i{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 
-.pager{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:7}
+.pager{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:7}
 .pager i{width:11px;height:11px;border-radius:50%;background:rgba(184,146,90,.35)}
 .pager i.on{width:34px;border-radius:6px;background:var(--gold)}
 
@@ -65,31 +65,41 @@ body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
   font-family:Cormorant,serif;font-weight:700;font-size:58px;line-height:1;color:var(--ink);
   box-shadow:0 6px 14px rgba(90,60,35,.25)}
 .num span{transform:translateY(-3px)}
-#s2 .grid{top:412px;left:92px;right:92px;column-gap:26px;row-gap:30px}
-#s2 .head{top:128px}
-#s2 .num{left:50%;top:50%;transform:translate(-50%,-50%)}
-#s4 .grid{top:350px;column-gap:26px;row-gap:62px}
-#s4 .num{left:50%;bottom:-36px;transform:translateX(-50%);width:76px;height:76px;font-size:50px}
+.choice .grid{top:412px;left:92px;right:92px;column-gap:26px;row-gap:30px}
+.choice .head{top:128px}
+.choice .num{left:50%;top:50%;transform:translate(-50%,-50%)}
+.opengrid .grid{top:350px;column-gap:26px;row-gap:62px}
+.opengrid .num{left:50%;bottom:-36px;transform:translateX(-50%);width:76px;height:76px;font-size:50px}
 .foot{position:absolute;left:0;right:0;z-index:5;text-align:center}
 .foot b{display:block;font-weight:800;font-size:33px;color:var(--ink)}
 .foot>span{display:block;font-weight:600;font-size:26px;color:var(--ink2);margin-top:6px}
 .foot.serif-i{font-family:Cormorant,serif;font-style:italic;font-weight:600;font-size:42px;color:var(--ink)}
 
 /* ---------- 3. QUESTIONS ---------- */
-#s3 .head{top:140px}
-#s3 .title{font-size:68px}
-.qs{position:absolute;left:64px;right:64px;top:300px;display:flex;flex-direction:column;gap:28px;z-index:4}
+.quest .head{top:140px}
+.quest .title{font-size:68px}
+.qs{position:absolute;left:64px;right:64px;top:350px;display:flex;flex-direction:column;gap:36px;z-index:4}
 .q{position:relative;background:var(--paper);border-radius:30px;padding:32px 40px 32px 152px;
   box-shadow:0 12px 30px rgba(120,90,60,.13);border:2px solid rgba(217,190,140,.7)}
-.q .n{position:absolute;left:30px;top:30px;width:94px;height:94px;border-radius:50%;background:var(--c);
+.q .n{position:absolute;left:30px;top:50%;margin-top:-47px;width:94px;height:94px;border-radius:50%;background:var(--c);
   display:grid;place-items:center;font-family:Cormorant,serif;font-weight:700;font-size:64px;color:#fff;
   box-shadow:0 0 0 6px var(--paper), 0 0 0 8px var(--c)}
 .q .n span{transform:translateY(-4px)}
-.q h3{font-family:Cormorant,serif;font-weight:700;font-size:46px;line-height:1.02;color:var(--ink)}
+.q{display:flex;align-items:center;min-height:228px}
+.q h3{font-family:Cormorant,serif;font-weight:700;font-size:58px;line-height:1.04;color:var(--ink)}
 .q p{font-weight:600;font-size:29px;line-height:1.38;margin-top:12px;color:var(--ink2)}
 .q1{--c:var(--sage2)} .q2{--c:var(--rose2)} .q3{--c:var(--blue2)}
 
-/* ---------- 5. CTA ---------- */
+/* ---------- single open card ---------- */
+.bignum{position:absolute;left:50%;top:168px;transform:translateX(-50%);z-index:5;width:112px;height:112px;border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#FFFCF4,#F2E8D6);border:2px solid var(--gold2);
+  font-family:Cormorant,serif;font-weight:700;font-size:78px;color:var(--ink);font-variant-numeric:lining-nums;box-shadow:0 8px 18px rgba(90,60,35,.22)}
+.bignum span{transform:translateY(-4px)}
+.solo{position:absolute;left:50%;top:310px;width:540px;z-index:4}
+.solo img{display:block;width:100%;aspect-ratio:486/784;object-fit:cover;border-radius:22px;
+  box-shadow:0 0 0 8px #F8F1E4, 0 26px 50px rgba(90,60,35,.3)}
+
+/* ---------- CTA ---------- */
 .trio{position:absolute;left:0;right:0;top:130px;height:440px;z-index:3}
 .trio img{position:absolute;top:30px;width:214px;border-radius:14px;box-shadow:0 0 0 5px #F8F1E4,0 16px 30px rgba(90,60,35,.28)}
 .say{position:absolute;left:80px;right:80px;top:625px;z-index:4;background:var(--paper);border-radius:40px;
@@ -123,16 +133,33 @@ body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
     <img src="assets/closed_6.jpg" style="transform:rotate(18deg)">
     <img src="assets/closed_8.jpg" style="transform:rotate(27deg)">
   </div>
-  <div class="pager"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </section>
 
-<!-- 2. BLIND CHOICE -->
-<section class="slide" id="s2" data-deco="choice">
+<!-- 2. QUESTIONS -->
+<section class="slide quest" data-deco="questions">
+  <div class="head">
+    <div class="kicker">Три запитання до карт</div>
+    <div class="title">Запитай себе <span class="emoji" style="font-size:52px">✨</span></div>
+    <p>На кожне запитання ти обереш одну карту</p>
+  </div>
+  <div class="qs">
+    <div class="q q1"><div class="n"><span>1</span></div>
+      <h3>Стан моєї внутрішньої дитини</h3></div>
+    <div class="q q2"><div class="n"><span>2</span></div>
+      <h3>Чого моїй внутрішній дитині зараз бракує найбільше?</h3></div>
+    <div class="q q3"><div class="n"><span>3</span></div>
+      <h3>Чим підтримати свою внутрішню дитину вже тут і зараз?</h3></div>
+  </div>
+  <div class="foot" style="bottom:118px"><b>Підказки, як читати карти, — в описі під постом <span class="emoji">👇</span></b><span>а тепер гортай і обирай карти →</span></div>
+</section>
+
+<!-- 3. BLIND CHOICE -->
+<section class="slide choice" data-deco="choice">
   <div class="head">
     <div class="kicker">Вибір у закриту</div>
     <div class="title">Обери 3 карти</div>
     <p>Зроби глибокий вдих і інтуїтивно обери<br>3 цифри від 1 до 8</p>
-    <p class="small">по одній на кожне запитання з наступного слайда</p>
+    <p class="small">по одній на кожне запитання з попереднього слайда</p>
   </div>
   <div class="grid">
     <div class="card"><img src="assets/closed_1.jpg"><div class="num"><span>1</span></div></div>
@@ -144,49 +171,57 @@ body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
     <div class="card"><img src="assets/closed_7.jpg"><div class="num"><span>7</span></div></div>
     <div class="card"><img src="assets/closed_8.jpg"><div class="num"><span>8</span></div></div>
   </div>
-  <div class="foot" style="bottom:92px"><b>Запам’ятай свої цифри <span class="emoji">✨</span></b><span>і гортай далі →</span></div>
-  <div class="pager"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="foot" style="bottom:92px"><b>Запам’ятай свої цифри <span class="emoji">✨</span></b><span>гортай — карти відкриваються по одній →</span></div>
 </section>
 
-<!-- 3. QUESTIONS -->
-<section class="slide" id="s3" data-deco="questions">
-  <div class="head">
-    <div class="kicker">Твої 3 карти</div>
-    <div class="title">Як їх прочитати? <span class="emoji" style="font-size:52px">✨</span></div>
-  </div>
-  <div class="qs">
-    <div class="q q1"><div class="n"><span>1</span></div>
-      <h3>Стан моєї внутрішньої дитини</h3>
-      <p>Які почуття, асоціації, метафори чи спогади піднімаються? Можливо, з’являються якісь відчуття в тілі? Можеш записати їх і/або просто дати собі відчути.</p></div>
-    <div class="q q2"><div class="n"><span>2</span></div>
-      <h3>Чого моїй внутрішній дитині зараз бракує найбільше?</h3>
-      <p>Яку потребу я давно відкладаю? Прислухайся до своїх почуттів і тілесних відчуттів: що ти бачиш на картинці, які асоціації вона викликає? Дай волю фантазії…</p></div>
-    <div class="q q3"><div class="n"><span>3</span></div>
-      <h3>Чим підтримати свою внутрішню дитину вже тут і зараз?</h3>
-      <p>Подивись на картинку й дай своїй підсвідомості говорити.</p></div>
-  </div>
-  <div class="pager"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+<!-- 4–11. OPEN CARDS, ONE PER SLIDE -->
+<section class="slide single" data-deco="single1">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>1</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_1.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Подивись і прислухайся до себе</div>
 </section>
-
-<!-- 4. OPEN -->
-<section class="slide" id="s4" data-deco="open">
-  <div class="head" style="top:120px">
-    <div class="kicker">А тепер — відкриваємо</div>
-    <div class="title" style="font-size:76px">Твої карти</div>
-    <p style="font-size:30px;margin-top:12px">Знайди свої 3 цифри й подивись, що відгукується</p>
-  </div>
-  <div class="grid">
-    <div class="card"><img src="assets/open_1.jpg"><div class="num"><span>1</span></div></div>
-    <div class="card"><img src="assets/open_2.jpg"><div class="num"><span>2</span></div></div>
-    <div class="card"><img src="assets/open_3.jpg"><div class="num"><span>3</span></div></div>
-    <div class="card"><img src="assets/open_4.jpg"><div class="num"><span>4</span></div></div>
-    <div class="card"><img src="assets/open_5.jpg"><div class="num"><span>5</span></div></div>
-    <div class="card"><img src="assets/open_6.jpg"><div class="num"><span>6</span></div></div>
-    <div class="card"><img src="assets/open_7.jpg"><div class="num"><span>7</span></div></div>
-    <div class="card"><img src="assets/open_8.jpg"><div class="num"><span>8</span></div></div>
-  </div>
-  <div class="foot serif-i" style="bottom:92px">стан → потреба → ресурс</div>
-  <div class="pager"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+<section class="slide single" data-deco="single2">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>2</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_2.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Що відгукується першим?</div>
+</section>
+<section class="slide single" data-deco="single3">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>3</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_3.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Яке почуття приходить?</div>
+</section>
+<section class="slide single" data-deco="single4">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>4</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_4.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Що ти помічаєш на картинці?</div>
+</section>
+<section class="slide single" data-deco="single5">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>5</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_5.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Подивись і прислухайся до себе</div>
+</section>
+<section class="slide single" data-deco="single6">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>6</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_6.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Що відгукується першим?</div>
+</section>
+<section class="slide single" data-deco="single7">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>7</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_7.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Яке почуття приходить?</div>
+</section>
+<section class="slide single" data-deco="single8">
+  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
+  <div class="bignum"><span>8</span></div>
+  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_8.jpg"></div>
+  <div class="foot serif-i" style="bottom:96px">Що ти помічаєш на картинці?</div>
 </section>
 
 <!-- 5. CTA -->
@@ -206,7 +241,6 @@ body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
     <div class="a2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>лайк</div>
     <div class="a3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>підписка</div>
   </div>
-  <div class="pager"><i></i><i></i><i></i><i></i><i class="on"></i></div>
 </section>
 
 <script>
@@ -283,8 +317,19 @@ const D={
   choice:()=>garland(30,36)+candle(990,300,150,78)+bokeh([[90,330,45,.4]])+mug(70,1290,115)+corners('r',1230,.9)+snow(18,[40,90,1040,420]),
   questions:()=>garland(30,36)+corners('l',1290,.85)+corners('r',1290,.85)+snow(14,[40,90,1040,280])+snow(10,[40,1180,1040,1320]),
   open:()=>garland(26,34)+corners('l',1290,.8)+candle(1018,1350,92,60)+snow(14,[40,80,1040,330]),
+  single1:()=>garland(30,36)+corners('l',1300,.8)+candle(1010,1340,110,64)+snow(16,[40,90,1040,300]),
+  single2:()=>garland(30,36)+corners('r',1300,.8)+mug(60,1300,100)+snow(16,[40,90,1040,300]),
+  single3:()=>garland(30,36)+corners('l',1300,.8)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
+  single4:()=>garland(30,36)+candle(70,1340,110,64)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
+  single5:()=>garland(30,36)+corners('l',1300,.8)+candle(1010,1340,110,64)+snow(16,[40,90,1040,300]),
+  single6:()=>garland(30,36)+corners('r',1300,.8)+mug(60,1300,100)+snow(16,[40,90,1040,300]),
+  single7:()=>garland(30,36)+corners('l',1300,.8)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
+  single8:()=>garland(30,36)+candle(70,1340,110,64)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
   cta:()=>garland(30,36)+bokeh([[130,420,50,.45],[960,360,46,.4]])+candle(1000,1300,140,72)+corners('l',1260,.95)+snow(24,[40,90,1040,600]),
 };
+const ALL=[...document.querySelectorAll('.slide')];
+ALL.forEach((s,i)=>{s.id='s'+(i+1);const pg=document.createElement('div');pg.className='pager';
+  pg.innerHTML=ALL.map((_,j)=>j===i?'<i class="on"></i>':'<i></i>').join('');s.append(pg);});
 document.querySelectorAll('.slide').forEach(s=>{
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','deco');svg.setAttribute('viewBox','0 0 1080 1350');
   svg.innerHTML=defs+D[s.dataset.deco]();s.prepend(svg);
