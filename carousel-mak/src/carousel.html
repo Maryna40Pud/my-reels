@@ -9,230 +9,165 @@
 @font-face{font-family:Cormorant;font-weight:600;src:url(assets/Cormorant-600.ttf)}
 @font-face{font-family:Cormorant;font-weight:700;src:url(assets/Cormorant-700.ttf)}
 @font-face{font-family:Cormorant;font-weight:600;font-style:italic;src:url(assets/Cormorant-600i.ttf)}
-:root{
-  --linen:#EEE4D3; --paper:#FBF6EC; --ink:#5B4535; --ink2:#7A6252; --gold:#B8925A; --gold2:#D9BE8C;
-  --sage:#9DB39A; --sage2:#7E9A7C; --rose:#DDA9A3; --rose2:#C98E88; --blue:#AFC6D4; --blue2:#8FAFC2;
-}
+@font-face{font-family:Caveat;font-weight:700;src:url(assets/Caveat-700.ttf)}
+:root{--paper:#FBF6EC;--ink:#4E3A2C;--ink2:#6E5646;--gold:#B8925A;--gold2:#D9BE8C;--rose:#C98E88;--sage:#7E9A7C;--blue:#8FAFC2}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(--ink)}
-.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px;
-  background:
-    radial-gradient(ellipse at 50% 38%, rgba(255,250,240,.75) 0%, rgba(255,250,240,0) 62%),
-    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(120,90,60,.16) 100%),
-    repeating-linear-gradient(0deg, rgba(120,95,70,.035) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(90deg, rgba(120,95,70,.03) 0 2px, transparent 2px 6px),
-    var(--linen);}
-.slide::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .37  0 0 0 0 .28  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
-.deco{position:absolute;inset:0;width:1080px;height:1350px;z-index:1;pointer-events:none}
-.deco.top{z-index:6}
+body{background:#999;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px;background:#EEE4D3 center/cover no-repeat}
+.slide>*{position:absolute}
+.deco{inset:0;width:1080px;height:1350px;z-index:6;pointer-events:none}
 .emoji{font-family:'Noto Color Emoji'}
+.lnum{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .serif{font-family:Cormorant,serif}
-.title,.num,.q .n,.q h3,.foot.serif-i{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.hand{font-family:Caveat,'Noto Color Emoji',cursive;font-weight:700}
+.wash{inset:0}
+.pager{bottom:30px;left:0;right:0;display:flex;justify-content:center;gap:9px;z-index:8}
+.pager i{width:10px;height:10px;border-radius:50%;background:rgba(255,250,240,.6);box-shadow:0 0 0 1px rgba(120,90,60,.25)}
+.pager i.on{width:30px;border-radius:6px;background:var(--gold)}
+.kicker{font-weight:800;font-size:23px;letter-spacing:7px;text-transform:uppercase;color:var(--gold)}
+.title{font-family:Cormorant,serif;font-weight:700;text-transform:uppercase;letter-spacing:2px;line-height:.98}
+.frost{background:rgba(251,246,236,.82);backdrop-filter:blur(10px);border-radius:36px;border:2px solid rgba(255,255,255,.7);
+  box-shadow:0 20px 50px rgba(60,40,20,.25)}
+.realcard{border-radius:14px;box-shadow:0 0 0 5px #F8F1E4, 0 14px 22px rgba(40,25,10,.35), 0 3px 6px rgba(40,25,10,.3)}
 
-.pager{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:7}
-.pager i{width:11px;height:11px;border-radius:50%;background:rgba(184,146,90,.35)}
-.pager i.on{width:34px;border-radius:6px;background:var(--gold)}
+/* ---------- 1. COVER: tea on linen ---------- */
+.cover{background:url(assets/bg_tea_linen.jpg) 0 250px/1080px auto no-repeat,#EDE3D3}
+.cover .wash{background:linear-gradient(180deg,rgba(246,239,227,1) 0%,rgba(246,239,227,.95) 34%,rgba(246,239,227,0) 52%),
+  linear-gradient(0deg,rgba(60,40,20,.18),transparent 30%)}
+.cover .head{left:60px;right:60px;top:92px;text-align:center;z-index:5}
+.cover .title{font-size:98px;margin-top:16px;color:var(--ink)}
+.cover .title em{display:block;font-family:Caveat;font-style:normal;font-weight:700;text-transform:none;letter-spacing:0;
+  font-size:54px;line-height:1.05;color:#B9726B;margin-top:22px;transform:rotate(-2deg)}
+.cover .fan img{width:190px;transform-origin:50% 120%}
+.tag{z-index:5;right:60px;bottom:150px;width:390px;padding:30px 30px 28px;background:#FFFDF7;border-radius:10px;
+  transform:rotate(4deg);box-shadow:0 18px 30px rgba(60,40,20,.28);text-align:center;font-weight:800;font-size:31px;line-height:1.28}
+.tag::before{content:"";position:absolute;left:50%;top:-18px;width:120px;height:36px;margin-left:-60px;background:rgba(201,142,136,.55);transform:rotate(-3deg)}
+.tag small{display:block;font-family:Caveat;font-size:40px;color:var(--rose);margin-top:8px}
 
-.kicker{font-weight:800;font-size:24px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);
-  display:flex;align-items:center;justify-content:center;gap:20px}
-.kicker::before,.kicker::after{content:"";width:70px;height:2px;background:var(--gold2)}
-.title{font-family:Cormorant,serif;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--ink);line-height:1}
-.head{position:absolute;left:60px;right:60px;top:150px;text-align:center;z-index:4}
-.head .title{font-size:80px;margin-top:16px}
-.head p{font-weight:600;font-size:33px;line-height:1.32;margin-top:18px;color:var(--ink)}
-.head p.small{font-size:27px;color:var(--ink2);margin-top:8px}
-
-/* ---------- 1. COVER ---------- */
-#s1 .head{top:150px}
-#s1 .title{font-size:104px;line-height:.94;letter-spacing:2px;margin-top:22px}
-#s1 .title em{display:block;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;font-size:84px;
-  color:var(--rose2);margin-top:14px}
-.ribbon{position:absolute;left:110px;right:110px;top:600px;z-index:5;background:var(--paper);border-radius:60px;
-  padding:24px 40px;text-align:center;font-weight:800;font-size:33px;line-height:1.28;color:var(--ink);
-  box-shadow:0 10px 30px rgba(120,90,60,.16);border:2px solid var(--gold2)}
-.fan{position:absolute;left:0;right:0;bottom:0;height:640px;z-index:3}
-.fan img{position:absolute;left:434px;bottom:170px;width:212px;border-radius:14px;transform-origin:50% 260%;
-  box-shadow:0 0 0 5px #F8F1E4, 0 18px 34px rgba(90,60,35,.28)}
-
-/* ---------- card grids ---------- */
-.grid{position:absolute;left:70px;right:70px;display:grid;grid-template-columns:repeat(4,1fr);z-index:4}
-.card{position:relative}
-.card img{display:block;width:100%;aspect-ratio:486/784;object-fit:cover;border-radius:14px;
-  box-shadow:0 0 0 5px #F8F1E4, 0 14px 26px rgba(90,60,35,.25)}
-.num{position:absolute;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 40% 35%,#FFFCF4,#F2E8D6);border:2px solid var(--gold2);
-  font-family:Cormorant,serif;font-weight:700;font-size:58px;line-height:1;color:var(--ink);
-  box-shadow:0 6px 14px rgba(90,60,35,.25)}
-.num span{transform:translateY(-3px)}
-.choice .grid{top:412px;left:92px;right:92px;column-gap:26px;row-gap:30px}
-.choice .head{top:128px}
-.choice .num{left:50%;top:50%;transform:translate(-50%,-50%)}
-.opengrid .grid{top:350px;column-gap:26px;row-gap:62px}
-.opengrid .num{left:50%;bottom:-36px;transform:translateX(-50%);width:76px;height:76px;font-size:50px}
-.foot{position:absolute;left:0;right:0;z-index:5;text-align:center}
-.foot b{display:block;font-weight:800;font-size:33px;color:var(--ink)}
-.foot>span{display:block;font-weight:600;font-size:26px;color:var(--ink2);margin-top:6px}
-.foot.serif-i{font-family:Cormorant,serif;font-style:italic;font-weight:600;font-size:42px;color:var(--ink)}
-
-/* ---------- 3. QUESTIONS ---------- */
-.quest .head{top:140px}
-.quest .title{font-size:68px}
-.qs{position:absolute;left:64px;right:64px;top:350px;display:flex;flex-direction:column;gap:36px;z-index:4}
-.q{position:relative;background:var(--paper);border-radius:30px;padding:32px 40px 32px 152px;
-  box-shadow:0 12px 30px rgba(120,90,60,.13);border:2px solid rgba(217,190,140,.7)}
-.q .n{position:absolute;left:30px;top:50%;margin-top:-47px;width:94px;height:94px;border-radius:50%;background:var(--c);
-  display:grid;place-items:center;font-family:Cormorant,serif;font-weight:700;font-size:64px;color:#fff;
-  box-shadow:0 0 0 6px var(--paper), 0 0 0 8px var(--c)}
+/* ---------- 2. QUESTIONS: candles ---------- */
+.quest{background-image:url(assets/bg_candles.jpg)}
+.quest .wash{background:linear-gradient(180deg,rgba(30,22,14,.15),rgba(30,22,14,.35))}
+.quest .panel{left:60px;right:60px;top:150px;padding:52px 50px 46px;z-index:5}
+.quest .panel .title{font-size:72px;text-align:center;margin-top:10px}
+.quest .panel .kicker{text-align:center}
+.quest .sub{text-align:center;font-weight:600;font-size:30px;color:var(--ink2);margin-top:14px}
+.q{display:flex;align-items:center;gap:30px;margin-top:34px}
+.q .n{flex:none;width:96px;height:96px;border-radius:50%;background:var(--c);display:grid;place-items:center;
+  font-family:Cormorant;font-weight:700;font-size:66px;color:#fff;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--c)}
 .q .n span{transform:translateY(-4px)}
-.q{display:flex;align-items:center;min-height:228px}
-.q h3{font-family:Cormorant,serif;font-weight:700;font-size:58px;line-height:1.04;color:var(--ink)}
-.q p{font-weight:600;font-size:29px;line-height:1.38;margin-top:12px;color:var(--ink2)}
-.q1{--c:var(--sage2)} .q2{--c:var(--rose2)} .q3{--c:var(--blue2)}
+.q h3{font-family:Cormorant;font-weight:700;font-size:52px;line-height:1.02}
+.q1{--c:var(--sage)}.q2{--c:var(--rose)}.q3{--c:var(--blue)}
+.quest .foot{left:0;right:0;bottom:84px;text-align:center;z-index:5;color:#FFF8EA;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.quest .foot b{display:block;font-weight:800;font-size:32px}
+.quest .foot>span{display:block;font-family:Caveat;font-size:42px;margin-top:2px}
 
-/* ---------- single open card ---------- */
-.bignum{position:absolute;left:50%;top:168px;transform:translateX(-50%);z-index:5;width:112px;height:112px;border-radius:50%;
-  display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#FFFCF4,#F2E8D6);border:2px solid var(--gold2);
-  font-family:Cormorant,serif;font-weight:700;font-size:78px;color:var(--ink);font-variant-numeric:lining-nums;box-shadow:0 8px 18px rgba(90,60,35,.22)}
-.bignum span{transform:translateY(-4px)}
-.solo{position:absolute;left:50%;top:310px;width:540px;z-index:4}
-.solo img{display:block;width:100%;aspect-ratio:486/784;object-fit:cover;border-radius:22px;
-  box-shadow:0 0 0 8px #F8F1E4, 0 26px 50px rgba(90,60,35,.3)}
+/* ---------- 3. CHOICE: cards around the cup ---------- */
+.choice{background-image:url(assets/bg_tea_wood.jpg)}
+.choice .wash{background:radial-gradient(ellipse at 50% 58%,rgba(255,220,160,.18),transparent 60%),
+  linear-gradient(180deg,rgba(20,12,6,.72) 0%,rgba(20,12,6,.25) 24%,rgba(20,12,6,.05) 60%,rgba(20,12,6,.35) 100%)}
+.choice .head{left:40px;right:40px;top:92px;text-align:center;z-index:5;color:#FFF6E6}
+.choice .kicker{color:var(--gold2)}
+.choice .title{font-size:78px;margin-top:8px;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.choice .head p{font-weight:600;font-size:28px;line-height:1.3;margin-top:8px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.orbit{left:0;top:0;width:1080px;height:1350px;z-index:4}
+.orbit .c{position:absolute;width:150px;height:242px;margin:-121px 0 0 -75px}
+.orbit .c img{width:150px;height:242px;object-fit:cover;display:block}
+.orbit .num{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 35%,#FFFCF4,#F0E4CF);border:2px solid var(--gold2);font-family:Cormorant;font-weight:700;font-size:48px;color:var(--ink);
+  box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.orbit .num span{transform:translateY(-3px)}
+.choice .foot{left:0;right:0;bottom:66px;text-align:center;z-index:5;font-family:Caveat;font-size:44px;color:#FFF3DC;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 
-/* ---------- CTA ---------- */
-.trio{position:absolute;left:0;right:0;top:130px;height:440px;z-index:3}
-.trio img{position:absolute;top:30px;width:214px;border-radius:14px;box-shadow:0 0 0 5px #F8F1E4,0 16px 30px rgba(90,60,35,.28)}
-.say{position:absolute;left:80px;right:80px;top:625px;z-index:4;background:var(--paper);border-radius:40px;
-  padding:46px 54px 46px;text-align:center;box-shadow:0 14px 34px rgba(120,90,60,.16);border:2px solid rgba(217,190,140,.7)}
-.say .title{font-size:70px;text-transform:none;letter-spacing:0}
-.say p{font-weight:600;font-size:33px;line-height:1.4;margin-top:20px;color:var(--ink2)}
-.say p b{color:var(--rose2);font-weight:800}
-.say p strong{display:block;color:var(--ink);font-weight:800;margin-top:12px}
-.actions{position:absolute;left:170px;right:170px;bottom:130px;display:flex;gap:26px;z-index:4}
-.actions div{flex:1;border-radius:26px;padding:20px 8px 18px;text-align:center;font-weight:800;font-size:27px;color:#fff;
-  background:var(--c);box-shadow:0 8px 20px rgba(90,60,35,.18)}
-.actions svg{display:block;margin:0 auto 6px;width:46px;height:46px}
-.a1{--c:var(--sage2)}.a2{--c:var(--rose2)}.a3{--c:var(--blue2)}
+/* ---------- 4–11. single card: text left, card right ---------- */
+.single .wash{background:linear-gradient(90deg,rgba(250,244,232,.9) 0%,rgba(250,244,232,.72) 45%,rgba(250,244,232,.35) 100%)}
+.single .text{left:50px;top:140px;width:408px;z-index:5}
+.single .kicker{font-size:22px}
+.single .big{font-family:Cormorant;font-weight:700;font-size:200px;line-height:.8;color:var(--gold);margin-top:14px;
+  text-shadow:0 4px 0 rgba(255,255,255,.7)}
+.single h2{font-family:Cormorant;font-style:italic;font-weight:600;font-size:66px;line-height:1;margin-top:18px;color:var(--ink)}
+.single .rule{width:90px;height:3px;background:var(--gold2);margin:26px 0 24px;border-radius:2px}
+.single .text p{font-weight:600;font-size:32px;line-height:1.42;color:var(--ink2)}
+.single .text p.ask{margin-top:20px;font-family:Caveat;font-weight:700;font-size:46px;line-height:1.12;color:var(--rose)}
+.single .halo{right:-60px;top:160px;width:760px;height:1060px;z-index:3;background:radial-gradient(ellipse at center,rgba(255,236,190,.85),rgba(255,236,190,0) 65%)}
+.single .solo{right:34px;top:224px;width:544px;z-index:4}
+.single .solo img{width:544px;height:878px;object-fit:cover;display:block;border-radius:20px;
+  box-shadow:0 0 0 8px #FBF5EA, 0 30px 60px rgba(60,40,20,.38), 0 6px 14px rgba(60,40,20,.25)}
+.bg-candles{background-image:url(assets/blur_candles.jpg)}
+.bg-linen{background-image:url(assets/blur_linen.jpg)}
+.bg-fire{background-image:url(assets/blur_fire.jpg)}
+
+/* ---------- 12. CTA: kids playing ---------- */
+.cta{background-image:url(assets/bg_kids.jpg)}
+.cta .wash{background:linear-gradient(180deg,rgba(250,244,232,0) 20%,rgba(250,244,232,.55) 48%,rgba(250,244,232,.9) 70%)}
+.cta .trio{left:0;right:0;top:70px;height:420px;z-index:4}
+.cta .trio img{position:absolute;width:200px}
+.cta .panel{left:70px;right:70px;top:560px;padding:46px 50px 42px;text-align:center;z-index:5}
+.cta .panel .title{font-size:72px;text-transform:none;letter-spacing:0}
+.cta .panel p{font-weight:600;font-size:32px;line-height:1.4;margin-top:18px;color:var(--ink2)}
+.cta .panel p b{color:var(--rose);font-weight:800}
+.cta .panel p strong{display:block;color:var(--ink);font-weight:800;margin-top:12px}
+.actions{left:150px;right:150px;bottom:110px;display:flex;gap:24px;z-index:5}
+.actions div{flex:1;border-radius:26px;padding:18px 8px 16px;text-align:center;font-weight:800;font-size:27px;color:#fff;background:var(--c);box-shadow:0 10px 22px rgba(60,40,20,.25)}
+.actions svg{display:block;margin:0 auto 6px;width:44px;height:44px}
+.a1{--c:var(--sage)}.a2{--c:var(--rose)}.a3{--c:var(--blue)}
 </style>
 </head>
 <body>
 
 <!-- 1. COVER -->
-<section class="slide" id="s1" data-deco="cover">
+<section class="slide cover" data-deco="cover">
+  <div class="wash"></div>
   <div class="head">
     <div class="kicker">Практика з МАК</div>
-    <div class="title">Діалог<br>із внутрішньою дитиною<em>поговоримо? <span class="emoji" style="font-size:64px">🧸✨</span></em></div>
+    <div class="title">Діалог із внутрішньою дитиною <span class="emoji" style="font-size:70px">🧸✨</span><em>Обери 3 карти і дізнайся,<br>чого ти потребуєш прямо зараз <span class="emoji" style="font-size:44px">👉</span></em></div>
   </div>
-  <div class="ribbon">Обери 3 карти і дізнайся, чого ти потребуєш прямо зараз <span class="emoji">👉</span></div>
-  <div class="fan">
-    <img src="assets/closed_7.jpg" style="transform:rotate(-27deg)">
-    <img src="assets/closed_3.jpg" style="transform:rotate(-18deg)">
-    <img src="assets/closed_5.jpg" style="transform:rotate(-9deg)">
-    <img src="assets/closed_1.jpg" style="transform:rotate(0deg)">
-    <img src="assets/closed_4.jpg" style="transform:rotate(9deg)">
-    <img src="assets/closed_6.jpg" style="transform:rotate(18deg)">
-    <img src="assets/closed_8.jpg" style="transform:rotate(27deg)">
+  <div class="fan" style="left:20px;top:800px;width:560px;height:520px;z-index:4">
+    <img class="realcard" src="assets/closed_3.jpg" style="position:absolute;left:150px;top:120px;transform:rotate(-34deg)">
+    <img class="realcard" src="assets/closed_5.jpg" style="position:absolute;left:150px;top:120px;transform:rotate(-17deg)">
+    <img class="realcard" src="assets/closed_1.jpg" style="position:absolute;left:150px;top:120px;transform:rotate(0deg)">
+    <img class="realcard" src="assets/closed_4.jpg" style="position:absolute;left:150px;top:120px;transform:rotate(17deg)">
+    <img class="realcard" src="assets/closed_8.jpg" style="position:absolute;left:150px;top:120px;transform:rotate(34deg)">
   </div>
 </section>
 
 <!-- 2. QUESTIONS -->
-<section class="slide quest" data-deco="questions">
-  <div class="head">
+<section class="slide quest" data-deco="quest">
+  <div class="wash"></div>
+  <div class="panel frost">
     <div class="kicker">Три запитання до карт</div>
-    <div class="title">Запитай себе <span class="emoji" style="font-size:52px">✨</span></div>
-    <p>На кожне запитання ти обереш одну карту</p>
+    <div class="title">Запитай себе</div>
+    <div class="sub">На кожне запитання — одна карта</div>
+    <div class="q q1"><div class="n lnum"><span>1</span></div><h3>Стан моєї внутрішньої дитини</h3></div>
+    <div class="q q2"><div class="n lnum"><span>2</span></div><h3>Чого моїй внутрішній дитині зараз бракує найбільше?</h3></div>
+    <div class="q q3"><div class="n lnum"><span>3</span></div><h3>Чим підтримати свою внутрішню дитину вже тут і зараз?</h3></div>
   </div>
-  <div class="qs">
-    <div class="q q1"><div class="n"><span>1</span></div>
-      <h3>Стан моєї внутрішньої дитини</h3></div>
-    <div class="q q2"><div class="n"><span>2</span></div>
-      <h3>Чого моїй внутрішній дитині зараз бракує найбільше?</h3></div>
-    <div class="q q3"><div class="n"><span>3</span></div>
-      <h3>Чим підтримати свою внутрішню дитину вже тут і зараз?</h3></div>
-  </div>
-  <div class="foot" style="bottom:118px"><b>Підказки, як читати карти, — в описі під постом <span class="emoji">👇</span></b><span>а тепер гортай і обирай карти →</span></div>
+  <div class="foot"><b>Підказки, як читати карти, — в описі <span class="emoji">👇</span></b><span>а тепер гортай і обирай →</span></div>
 </section>
 
 <!-- 3. BLIND CHOICE -->
 <section class="slide choice" data-deco="choice">
+  <div class="wash"></div>
   <div class="head">
     <div class="kicker">Вибір у закриту</div>
     <div class="title">Обери 3 карти</div>
-    <p>Зроби глибокий вдих і інтуїтивно обери<br>3 цифри від 1 до 8</p>
-    <p class="small">по одній на кожне запитання з попереднього слайда</p>
+    <p>Зроби глибокий вдих і інтуїтивно обери 3 цифри від 1 до 8 —<br>по одній на кожне запитання з попереднього слайда.<br><span style="font-family:Caveat;font-size:40px;color:#FFE3B0">Запам’ятай свої цифри й гортай далі →</span></p>
   </div>
-  <div class="grid">
-    <div class="card"><img src="assets/closed_1.jpg"><div class="num"><span>1</span></div></div>
-    <div class="card"><img src="assets/closed_2.jpg"><div class="num"><span>2</span></div></div>
-    <div class="card"><img src="assets/closed_3.jpg"><div class="num"><span>3</span></div></div>
-    <div class="card"><img src="assets/closed_4.jpg"><div class="num"><span>4</span></div></div>
-    <div class="card"><img src="assets/closed_5.jpg"><div class="num"><span>5</span></div></div>
-    <div class="card"><img src="assets/closed_6.jpg"><div class="num"><span>6</span></div></div>
-    <div class="card"><img src="assets/closed_7.jpg"><div class="num"><span>7</span></div></div>
-    <div class="card"><img src="assets/closed_8.jpg"><div class="num"><span>8</span></div></div>
-  </div>
-  <div class="foot" style="bottom:92px"><b>Запам’ятай свої цифри <span class="emoji">✨</span></b><span>гортай — карти відкриваються по одній →</span></div>
+  <div class="orbit"></div>
 </section>
 
-<!-- 4–11. OPEN CARDS, ONE PER SLIDE -->
-<section class="slide single" data-deco="single1">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>1</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_1.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Подивись і прислухайся до себе</div>
-</section>
-<section class="slide single" data-deco="single2">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>2</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_2.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Що відгукується першим?</div>
-</section>
-<section class="slide single" data-deco="single3">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>3</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_3.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Яке почуття приходить?</div>
-</section>
-<section class="slide single" data-deco="single4">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>4</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_4.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Що ти помічаєш на картинці?</div>
-</section>
-<section class="slide single" data-deco="single5">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>5</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_5.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Подивись і прислухайся до себе</div>
-</section>
-<section class="slide single" data-deco="single6">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>6</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_6.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Що відгукується першим?</div>
-</section>
-<section class="slide single" data-deco="single7">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>7</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(2deg)"><img src="assets/open_7.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Яке почуття приходить?</div>
-</section>
-<section class="slide single" data-deco="single8">
-  <div class="head" style="top:112px"><div class="kicker">Карта</div></div>
-  <div class="bignum"><span>8</span></div>
-  <div class="solo" style="transform:translateX(-50%) rotate(-2deg)"><img src="assets/open_8.jpg"></div>
-  <div class="foot serif-i" style="bottom:96px">Що ти помічаєш на картинці?</div>
-</section>
+<!-- 4–11 filled by script -->
+<div id="singles"></div>
 
-<!-- 5. CTA -->
-<section class="slide" id="s5" data-deco="cta">
+<!-- 12. CTA -->
+<section class="slide cta" data-deco="cta">
+  <div class="wash"></div>
   <div class="trio">
-    <img src="assets/open_4.jpg" style="left:215px;top:60px;transform:rotate(-13deg)">
-    <img src="assets/open_8.jpg" style="left:651px;top:60px;transform:rotate(13deg)">
-    <img src="assets/open_2.jpg" style="left:433px;top:20px;z-index:2">
+    <img class="realcard" src="assets/openHQ_4.jpg" style="left:235px;top:70px;transform:rotate(-12deg)">
+    <img class="realcard" src="assets/openHQ_8.jpg" style="left:645px;top:70px;transform:rotate(12deg)">
+    <img class="realcard" src="assets/openHQ_2.jpg" style="left:440px;top:30px;z-index:2">
   </div>
-  <div class="say">
-    <div class="title">Як тобі практика?</div>
+  <div class="panel frost">
+    <div class="title">Як тобі практика? <span class="emoji" style="font-size:58px">🥰</span></div>
     <p>Поділися в коментарях <b>цифрою ресурсної карти №3</b> або одним словом — що вдалося відчути?
       <strong>Став лайк і підписуйся <span class="emoji">👇</span></strong></p>
   </div>
@@ -244,95 +179,63 @@ body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(
 </section>
 
 <script>
-// ---------- hand-made cozy Christmas decorations (SVG) ----------
-const NS='http://www.w3.org/2000/svg';
-function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
-const R=rnd(7);
+// ---------- texts for each open card ----------
+const CARDS=[
+ {t:'Паросток',bg:'linen',p:'Поруч хтось сидить у тіні, а маленька дівчинка тихо поливає паросток. Навіть поруч із сумом щось може рости.',a:'Хто в тобі зараз доглядає, а хто чекає на увагу?'},
+ {t:'Довіра',bg:'candles',p:'Малюк із ведмедиком і квіткою дивиться вгору на дорослого. Він простягає щось важливе.',a:'Чи помічає його хтось? Чи помічаєш його ти?'},
+ {t:'Дзеркало',bg:'fire',p:'Сльози, злість і сміх — усі ці обличчя є частинками тебе. Жодне з них не зайве.',a:'Яке з облич сьогодні звучить найгучніше?'},
+ {t:'Пазл',bg:'linen',p:'Велике дерево майже складене. Бракує лише однієї деталі, і рука вже тягнеться до неї.',a:'Якої детальки бракує тобі зараз?'},
+ {t:'Скринька',bg:'candles',p:'Хтось передає дитині стару скриньку, перев’язану мотузкою. Що в ній — подарунок, спогад чи тягар?',a:'Що тобі хочеться з нею зробити?'},
+ {t:'Парасолька',bg:'fire',p:'Довкола сірий дощ, а над головою — веселка. Іноді захист — це те, що ми носимо із собою.',a:'Що може стати твоєю парасолькою сьогодні?'},
+ {t:'Тінь',bg:'linen',p:'Доросла стоїть, схрестивши руки, а в її тіні сидить маленька. Вона все ще там і чекає.',a:'Що ця маленька хоче тобі сказати?'},
+ {t:'Радість',bg:'candles',p:'Сонце, повітряний змій, кольорові кульки і щира усмішка. Легкість — теж частина тебе.',a:'Що повертає тобі цю радість?'},
+];
+document.getElementById('singles').outerHTML=CARDS.map((c,i)=>`
+<section class="slide single bg-${c.bg}" data-deco="single">
+  <div class="wash"></div>
+  <div class="halo"></div>
+  <div class="text">
+    <div class="kicker">Карта</div>
+    <div class="big lnum">${i+1}</div>
+    <h2>${c.t}</h2>
+    <div class="rule"></div>
+    <p>${c.p}</p>
+    <p class="ask">${c.a}</p>
+  </div>
+  <div class="solo" style="transform:rotate(${i%2?2:-2}deg)"><img src="assets/openHQ_${i+1}.jpg"></div>
+</section>`).join('');
 
-function sprig(x,y,len,rot,col1='#9DB39A',col2='#86A184',w=4){
-  let g=`<g transform="translate(${x},${y}) rotate(${rot})" stroke-linecap="round" fill="none">`;
-  g+=`<path d="M0 0 Q ${len*.5} ${-len*.06} ${len} 0" stroke="#8A7458" stroke-width="${w*0.9}"/>`;
-  const n=Math.round(len/9);
-  for(let i=1;i<n;i++){
-    const t=i/n, px=len*t, py=-len*.06*Math.sin(Math.PI*t)*1.0, L=(30-16*t)*(len/220+.4);
-    for(const s of [-1,1]){
-      const a=(s*52)*Math.PI/180, c=(i+s)%3?col1:col2;
-      g+=`<line x1="${px}" y1="${py}" x2="${px+Math.cos(a)*L}" y2="${py+Math.sin(a)*L}" stroke="${c}" stroke-width="${w}"/>`;
-    }
-  }
-  return g+'</g>';
-}
-function berries(x,y,s=1){
-  let g='';[[0,0],[16,-8],[10,14],[-12,10]].forEach(([dx,dy],i)=>{
-    g+=`<circle cx="${x+dx*s}" cy="${y+dy*s}" r="${(9-i)*s}" fill="${i%2?'#C98E88':'#D9A49D'}"/><circle cx="${x+dx*s-3*s}" cy="${y+dy*s-3*s}" r="${2.4*s}" fill="#fff" opacity=".7"/>`});
-  return g;
-}
-function flake(x,y,r,op=.85){
-  let g=`<g transform="translate(${x},${y})" stroke="#fff" stroke-width="${Math.max(2,r/9)}" stroke-linecap="round" opacity="${op}">`;
-  for(let k=0;k<6;k++){g+=`<g transform="rotate(${k*60})"><line x1="0" y1="0" x2="0" y2="${-r}"/><line x1="0" y1="${-r*.55}" x2="${r*.25}" y2="${-r*.8}"/><line x1="0" y1="${-r*.55}" x2="${-r*.25}" y2="${-r*.8}"/></g>`}
-  return g+'</g>';
-}
-function dot(x,y,r){return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8"/>`}
-function garland(y0=60,amp=46,count=13){
-  let d=`M -20 ${y0}`, g='';
-  const seg=1120/3;
-  for(let i=0;i<3;i++){const x1=-20+seg*i;d+=` Q ${x1+seg/2} ${y0+amp*2} ${x1+seg} ${y0}`;}
-  g+=`<path d="${d}" stroke="#7D6A55" stroke-width="2.4" fill="none" opacity=".75"/>`;
-  for(let i=0;i<count;i++){
-    const t=(i+.5)/count, xx=-20+1120*t, local=(t*3)%1, yy=y0+amp*2*2*local*(1-local)+12;
-    g+=`<circle cx="${xx}" cy="${yy}" r="34" fill="url(#glow)"/><ellipse cx="${xx}" cy="${yy}" rx="7.5" ry="10" fill="#FFE7B0"/><rect x="${xx-4}" y="${yy-16}" width="8" height="7" rx="2" fill="#8A7458"/>`;
-  }
-  return g;
-}
-function candle(x,y,h=170,w=86){
-  return `<circle cx="${x}" cy="${y-h-30}" r="150" fill="url(#glowBig)"/>
-  <ellipse cx="${x}" cy="${y+6}" rx="${w*.85}" ry="16" fill="rgba(90,60,35,.18)"/>
-  <rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="10" fill="url(#wax)"/>
-  <ellipse cx="${x}" cy="${y-h}" rx="${w/2}" ry="12" fill="#FFF8EA"/>
-  <line x1="${x}" y1="${y-h}" x2="${x}" y2="${y-h-14}" stroke="#4A3A2A" stroke-width="3"/>
-  <path d="M ${x} ${y-h-62} C ${x+16} ${y-h-34}, ${x+12} ${y-h-12}, ${x} ${y-h-10} C ${x-12} ${y-h-12}, ${x-16} ${y-h-34}, ${x} ${y-h-62} Z" fill="url(#flame)"/>`;
-}
-function mug(x,y,r=110){
-  return `<ellipse cx="${x+8}" cy="${y+14}" rx="${r+8}" ry="${r+8}" fill="rgba(90,60,35,.16)"/>
-  <path d="M ${x+r*.85} ${y-r*.35} q ${r*.55} ${r*.05} ${r*.5} ${r*.4} q -.05 ${r*.35} ${-r*.5} ${r*.32}" stroke="#F4EBDD" stroke-width="${r*.16}" fill="none" stroke-linecap="round"/>
-  <circle cx="${x}" cy="${y}" r="${r}" fill="#F7F0E4"/><circle cx="${x}" cy="${y}" r="${r*.82}" fill="#A87A4F"/>
-  <circle cx="${x}" cy="${y}" r="${r*.82}" fill="url(#tea)"/>`;
-}
-function bokeh(list){return list.map(([x,y,r,o])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF1D2" opacity="${o}" filter="url(#blur)"/>`).join('')}
-function snow(n,box){let g='';for(let i=0;i<n;i++){const x=box[0]+R()*(box[2]-box[0]),y=box[1]+R()*(box[3]-box[1]);g+=R()<.35?flake(x,y,10+R()*12,.75):dot(x,y,2+R()*3.5)}return g}
-const defs=`<defs>
-  <radialGradient id="glow"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
-  <radialGradient id="glowBig"><stop offset="0" stop-color="#FFE2A6" stop-opacity=".85"/><stop offset=".45" stop-color="#FFE9C2" stop-opacity=".35"/><stop offset="1" stop-color="#FFF3DD" stop-opacity="0"/></radialGradient>
-  <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#EFE2CC"/><stop offset=".5" stop-color="#FFF8EC"/><stop offset="1" stop-color="#E6D6BC"/></linearGradient>
-  <radialGradient id="flame" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".45" stop-color="#FFD978"/><stop offset="1" stop-color="#F2A44A"/></radialGradient>
-  <radialGradient id="tea" cx=".4" cy=".35"><stop offset="0" stop-color="#C79A6B"/><stop offset=".7" stop-color="#9C6E45"/><stop offset="1" stop-color="#7E5534"/></radialGradient>
-  <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
-</defs>`;
-const corners=(side,y,big=1)=>{ // fir cluster in a corner
-  const L=side==='l';const x=L?-20:1100, f=L?1:-1;
-  return sprig(x,y,250*big,L?-28:208)+sprig(x,y+60,230*big,L?-2:182,'#AFC3AB','#94AD92')+sprig(x+f*10,y+120,200*big,L?22:158)+berries(x+f*150*big,y+40,1.1);
-};
+// ---------- 8 closed cards orbiting the tea cup ----------
+(()=>{const o=document.querySelector('.orbit');const cx=548,cy=850,rx=392,ry=360;let h='';
+ for(let k=0;k<8;k++){const a=(-90+k*45)*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),rot=k*45;
+  h+=`<div class="c" style="left:${x}px;top:${y}px"><img class="realcard" src="assets/closed_${k+1}.jpg" style="transform:rotate(${rot}deg)"><div class="num lnum"><span>${k+1}</span></div></div>`;}
+ o.innerHTML=h;})();
+
+// ---------- decorations ----------
+const R=(s=>()=>{s=(s*16807)%2147483647;return (s-1)/2147483646})(11);
+function flake(x,y,r,op=.85){let g=`<g transform="translate(${x},${y})" stroke="#fff" stroke-width="${Math.max(2,r/9)}" stroke-linecap="round" opacity="${op}">`;
+ for(let k=0;k<6;k++)g+=`<g transform="rotate(${k*60})"><line x1="0" y1="0" x2="0" y2="${-r}"/><line x1="0" y1="${-r*.55}" x2="${r*.25}" y2="${-r*.8}"/><line x1="0" y1="${-r*.55}" x2="${-r*.25}" y2="${-r*.8}"/></g>`;return g+'</g>'}
+function snow(n,b,op=.85){let g='';for(let i=0;i<n;i++){const x=b[0]+R()*(b[2]-b[0]),y=b[1]+R()*(b[3]-b[1]);g+=R()<.35?flake(x,y,9+R()*12,op):`<circle cx="${x}" cy="${y}" r="${2+R()*3.5}" fill="#fff" opacity="${op}"/>`}return g}
+function garland(y0=40,amp=40,count=13){let d=`M -20 ${y0}`,g='';const seg=1120/3;
+ for(let i=0;i<3;i++){const x1=-20+seg*i;d+=` Q ${x1+seg/2} ${y0+amp*2} ${x1+seg} ${y0}`}
+ g+=`<path d="${d}" stroke="#6E5A45" stroke-width="2.4" fill="none" opacity=".8"/>`;
+ for(let i=0;i<count;i++){const t=(i+.5)/count,xx=-20+1120*t,l=(t*3)%1,yy=y0+amp*4*l*(1-l)+12;
+  g+=`<circle cx="${xx}" cy="${yy}" r="36" fill="url(#glow)"/><ellipse cx="${xx}" cy="${yy}" rx="7.5" ry="10" fill="#FFE7B0"/><rect x="${xx-4}" y="${yy-16}" width="8" height="7" rx="2" fill="#7A6450"/>`}
+ return g}
+function sparkles(list){return list.map(([x,y,s,c])=>`<path transform="translate(${x},${y}) scale(${s})" d="M0 -20 C2 -6 6 -2 20 0 C6 2 2 6 0 20 C-2 6 -6 2 -20 0 C-6 -2 -2 -6 0 -20Z" fill="${c||'#FFE6A8'}"/>`).join('')}
+const defs=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient></defs>`;
 const D={
-  cover:()=>garland(40,40)+bokeh([[160,560,50,.5],[930,470,40,.45],[880,640,60,.35]])+corners('l',1180,1)+corners('r',1180,1)+snow(26,[40,120,1040,600]),
-  choice:()=>garland(30,36)+candle(990,300,150,78)+bokeh([[90,330,45,.4]])+mug(70,1290,115)+corners('r',1230,.9)+snow(18,[40,90,1040,420]),
-  questions:()=>garland(30,36)+corners('l',1290,.85)+corners('r',1290,.85)+snow(14,[40,90,1040,280])+snow(10,[40,1180,1040,1320]),
-  open:()=>garland(26,34)+corners('l',1290,.8)+candle(1018,1350,92,60)+snow(14,[40,80,1040,330]),
-  single1:()=>garland(30,36)+corners('l',1300,.8)+candle(1010,1340,110,64)+snow(16,[40,90,1040,300]),
-  single2:()=>garland(30,36)+corners('r',1300,.8)+mug(60,1300,100)+snow(16,[40,90,1040,300]),
-  single3:()=>garland(30,36)+corners('l',1300,.8)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
-  single4:()=>garland(30,36)+candle(70,1340,110,64)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
-  single5:()=>garland(30,36)+corners('l',1300,.8)+candle(1010,1340,110,64)+snow(16,[40,90,1040,300]),
-  single6:()=>garland(30,36)+corners('r',1300,.8)+mug(60,1300,100)+snow(16,[40,90,1040,300]),
-  single7:()=>garland(30,36)+corners('l',1300,.8)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
-  single8:()=>garland(30,36)+candle(70,1340,110,64)+corners('r',1300,.8)+snow(16,[40,90,1040,300]),
-  cta:()=>garland(30,36)+bokeh([[130,420,50,.45],[960,360,46,.4]])+candle(1000,1300,140,72)+corners('l',1260,.95)+snow(24,[40,90,1040,600]),
+ cover:()=>garland(34,36)+snow(22,[40,120,1040,560],.9)+sparkles([[620,1100,1.1],[980,700,.9,'#fff'],[90,700,.8]]),
+ quest:()=>garland(30,36)+snow(16,[30,1180,1050,1320])+sparkles([[1000,1150,1.2],[80,1200,.9]]),
+ choice:()=>garland(26,30)+snow(30,[20,300,1060,1330],.55)+sparkles([[548,812,0]]),
+ single:()=>garland(30,34)+snow(14,[40,90,1040,170])+snow(10,[40,1180,460,1320])+sparkles([[470,1150,1,'#fff'],[1030,190,1.1],[490,240,.7]]),
+ cta:()=>garland(30,34)+snow(16,[40,90,1040,520])+sparkles([[150,430,1.1],[940,420,1.0,'#fff']]),
 };
-const ALL=[...document.querySelectorAll('.slide')];
-ALL.forEach((s,i)=>{s.id='s'+(i+1);const pg=document.createElement('div');pg.className='pager';
-  pg.innerHTML=ALL.map((_,j)=>j===i?'<i class="on"></i>':'<i></i>').join('');s.append(pg);});
-document.querySelectorAll('.slide').forEach(s=>{
-  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','deco');svg.setAttribute('viewBox','0 0 1080 1350');
-  svg.innerHTML=defs+D[s.dataset.deco]();s.prepend(svg);
+const ALL=[...document.querySelectorAll('section.slide')];
+ALL.forEach((s,i)=>{
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','deco');svg.setAttribute('viewBox','0 0 1080 1350');
+ svg.innerHTML=defs+D[s.dataset.deco]();s.append(svg);
+ const pg=document.createElement('div');pg.className='pager';pg.innerHTML=ALL.map((_,j)=>j===i?'<i class="on"></i>':'<i></i>').join('');s.append(pg);
 });
 </script>
 </body>
