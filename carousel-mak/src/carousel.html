@@ -6,219 +6,289 @@
 <style>
 @font-face{font-family:Nunito;font-weight:600;src:url(assets/Nunito-600.ttf)}
 @font-face{font-family:Nunito;font-weight:800;src:url(assets/Nunito-800.ttf)}
-@font-face{font-family:Nunito;font-weight:900;src:url(assets/Nunito-900.ttf)}
-@font-face{font-family:Caveat;font-weight:700;src:url(assets/Caveat-700.ttf)}
+@font-face{font-family:Cormorant;font-weight:600;src:url(assets/Cormorant-600.ttf)}
+@font-face{font-family:Cormorant;font-weight:700;src:url(assets/Cormorant-700.ttf)}
+@font-face{font-family:Cormorant;font-weight:600;font-style:italic;src:url(assets/Cormorant-600i.ttf)}
 :root{
-  --cream:#FFF6E6; --ink:#4A2C1A; --ink2:#6B4630;
-  --sun:#FFC83D; --orange:#FF8A3D; --coral:#FF6F6F; --pink:#FF9EB5;
-  --sky:#5EC4EA; --mint:#6FD3A8; --lilac:#B28DFF;
+  --linen:#EEE4D3; --paper:#FBF6EC; --ink:#5B4535; --ink2:#7A6252; --gold:#B8925A; --gold2:#D9BE8C;
+  --sage:#9DB39A; --sage2:#7E9A7C; --rose:#DDA9A3; --rose2:#C98E88; --blue:#AFC6D4; --blue2:#8FAFC2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#ddd;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(--ink)}
-.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px}
+body{background:#bbb;font-family:Nunito,'Noto Color Emoji',sans-serif;color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,250,240,.75) 0%, rgba(255,250,240,0) 62%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(120,90,60,.16) 100%),
+    repeating-linear-gradient(0deg, rgba(120,95,70,.035) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(120,95,70,.03) 0 2px, transparent 2px 6px),
+    var(--linen);}
+.slide::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .37  0 0 0 0 .28  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+.deco{position:absolute;inset:0;width:1080px;height:1350px;z-index:1;pointer-events:none}
+.deco.top{z-index:6}
 .emoji{font-family:'Noto Color Emoji'}
-.hand{font-family:Caveat,'Noto Color Emoji',cursive;font-weight:700}
+.serif{font-family:Cormorant,serif}
+.title,.num,.q .n,.q h3,.foot.serif-i{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 
-/* playful background shared by slides 2–5 */
-.warm{background:
-  radial-gradient(circle at 8% 6%, #FFE08A 0 160px, transparent 161px),
-  radial-gradient(circle at 98% 18%, #FFC2CF 0 130px, transparent 131px),
-  radial-gradient(circle at 92% 96%, #BDE8F7 0 190px, transparent 191px),
-  radial-gradient(circle at 0% 88%, #C8F0D9 0 150px, transparent 151px),
-  linear-gradient(170deg,#FFF8EC 0%,#FFEFD6 100%);}
-.dots::before{content:"";position:absolute;inset:0;
-  background-image:radial-gradient(rgba(255,138,61,.18) 3px,transparent 3.5px);
-  background-size:42px 42px;opacity:.55;pointer-events:none}
+.pager{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:7}
+.pager i{width:11px;height:11px;border-radius:50%;background:rgba(184,146,90,.35)}
+.pager i.on{width:34px;border-radius:6px;background:var(--gold)}
 
-.spark{position:absolute;font-size:44px;line-height:1}
-.star{position:absolute;width:var(--s,40px);height:var(--s,40px);background:var(--c,#FFC83D);
-  clip-path:polygon(50% 0,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 37%);}
-
-.pager{position:absolute;bottom:38px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:5}
-.pager i{width:14px;height:14px;border-radius:50%;background:rgba(74,44,26,.22)}
-.pager i.on{width:42px;border-radius:8px;background:var(--orange)}
-.swipe{position:absolute;right:44px;bottom:26px;z-index:6;background:var(--ink);color:#fff;
-  font-weight:800;font-size:28px;padding:12px 26px;border-radius:40px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.kicker{font-weight:800;font-size:24px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;justify-content:center;gap:20px}
+.kicker::before,.kicker::after{content:"";width:70px;height:2px;background:var(--gold2)}
+.title{font-family:Cormorant,serif;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--ink);line-height:1}
+.head{position:absolute;left:60px;right:60px;top:150px;text-align:center;z-index:4}
+.head .title{font-size:80px;margin-top:16px}
+.head p{font-weight:600;font-size:33px;line-height:1.32;margin-top:18px;color:var(--ink)}
+.head p.small{font-size:27px;color:var(--ink2);margin-top:8px}
 
 /* ---------- 1. COVER ---------- */
-.cover{background:url(assets/cover_bg.jpg) center/cover}
-.cover::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,190,90,.10) 0%,rgba(60,25,5,.05) 40%,rgba(60,25,5,.45) 100%)}
-.cover .panel{position:absolute;left:64px;right:64px;top:250px;z-index:3;
-  background:var(--cream);border-radius:56px;padding:62px 60px 58px;text-align:center;
-  box-shadow:0 24px 60px rgba(60,25,5,.35), 0 0 0 10px rgba(255,246,230,.55);transform:rotate(-1.5deg)}
-.tag{display:inline-block;background:var(--orange);color:#fff;font-weight:900;font-size:30px;letter-spacing:2px;
-  padding:12px 30px;border-radius:40px;text-transform:uppercase}
-.cover h1{font-weight:900;font-size:84px;line-height:1.02;margin-top:30px;color:var(--ink)}
-.cover h1 .hl{background:linear-gradient(transparent 58%,#FFD66B 58%,#FFD66B 92%,transparent 92%);padding:0 6px}
-.cover h1 .sub{display:block;font-family:Caveat,'Noto Color Emoji';font-weight:700;color:var(--coral);
-  font-size:96px;line-height:1;margin-top:18px}
-.cover .cta{position:absolute;left:84px;right:84px;bottom:120px;z-index:3;background:var(--sun);
-  border-radius:40px;padding:34px 40px;font-weight:900;font-size:44px;line-height:1.18;text-align:center;
-  color:var(--ink);box-shadow:0 14px 0 #E59A1F, 0 26px 50px rgba(60,25,5,.35);transform:rotate(1deg)}
-.cover .pager i{background:rgba(255,255,255,.55)} .cover .pager i.on{background:#fff}
-.bubble{position:absolute;z-index:4;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:84px;
-  background:#fff;box-shadow:0 12px 30px rgba(60,25,5,.3)}
+#s1 .head{top:150px}
+#s1 .title{font-size:104px;line-height:.94;letter-spacing:2px;margin-top:22px}
+#s1 .title em{display:block;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;font-size:84px;
+  color:var(--rose2);margin-top:14px}
+.ribbon{position:absolute;left:110px;right:110px;top:600px;z-index:5;background:var(--paper);border-radius:60px;
+  padding:24px 40px;text-align:center;font-weight:800;font-size:33px;line-height:1.28;color:var(--ink);
+  box-shadow:0 10px 30px rgba(120,90,60,.16);border:2px solid var(--gold2)}
+.fan{position:absolute;left:0;right:0;bottom:0;height:640px;z-index:3}
+.fan img{position:absolute;left:434px;bottom:170px;width:212px;border-radius:14px;transform-origin:50% 260%;
+  box-shadow:0 0 0 5px #F8F1E4, 0 18px 34px rgba(90,60,35,.28)}
 
-/* ---------- headings slides 2–5 ---------- */
-.head{position:absolute;left:60px;right:60px;top:70px;text-align:center;z-index:3}
-.head .kicker{font-size:52px;color:var(--coral);line-height:1}
-.head h2{font-weight:900;font-size:62px;white-space:nowrap;line-height:1.06;margin-top:6px}
-.head p{font-weight:600;font-size:31px;line-height:1.3;margin-top:18px;color:var(--ink2)}
-
-/* ---------- 2. QUESTIONS ---------- */
-.qs{position:absolute;left:54px;right:54px;top:252px;display:flex;flex-direction:column;gap:30px;z-index:3}
-.q{position:relative;background:#fff;border-radius:40px;padding:34px 40px 34px 150px;
-  box-shadow:0 10px 0 var(--sh), 0 20px 40px rgba(120,60,20,.12);border:4px solid var(--bd)}
-.q .n{position:absolute;left:30px;top:30px;width:92px;height:92px;border-radius:30px;background:var(--bd);
-  color:#fff;font-weight:900;font-size:58px;display:grid;place-items:center;transform:rotate(-6deg)}
-.q h3{font-weight:900;font-size:42px;line-height:1.12;color:var(--ink)}
-.q p{font-weight:600;font-size:31px;line-height:1.38;margin-top:12px;color:var(--ink2)}
-.q1{--bd:#FFB21E;--sh:#FFE3A3} .q2{--bd:#FF6F8A;--sh:#FFD0DA} .q3{--bd:#3DB7E4;--sh:#C9EEFA}
-
-/* ---------- 3 & 4. CARD GRID ---------- */
-.grid{position:absolute;left:56px;right:56px;top:322px;display:grid;grid-template-columns:repeat(4,1fr);
-  column-gap:24px;row-gap:58px;z-index:3}
+/* ---------- card grids ---------- */
+.grid{position:absolute;left:70px;right:70px;display:grid;grid-template-columns:repeat(4,1fr);z-index:4}
 .card{position:relative}
-.card img{display:block;width:100%;aspect-ratio:486/784;object-fit:cover;border-radius:18px;
-  box-shadow:0 0 0 6px #fff, 0 16px 30px rgba(90,40,10,.28)}
-.card:nth-child(odd){transform:rotate(-2deg)} .card:nth-child(even){transform:rotate(2deg)}
-.card .num{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;
-  display:grid;place-items:center;font-weight:900;font-size:46px;color:#fff;background:var(--c);
-  box-shadow:0 0 0 6px #fff, 0 8px 16px rgba(90,40,10,.25)}
-.card:nth-child(1){--c:#FF8A3D}.card:nth-child(2){--c:#FF6F8A}.card:nth-child(3){--c:#3DB7E4}.card:nth-child(4){--c:#3FBF86}
-.card:nth-child(5){--c:#9B72F2}.card:nth-child(6){--c:#FFB21E}.card:nth-child(7){--c:#FF6F6F}.card:nth-child(8){--c:#2FA7C9}
-.note{position:absolute;left:90px;right:90px;bottom:84px;z-index:3;text-align:center;background:#fff;
-  border-radius:34px;padding:18px 26px;font-weight:800;font-size:31px;white-space:nowrap;line-height:1.3;
-  box-shadow:0 8px 0 #FFD9A8;border:4px solid #FFB35C}
+.card img{display:block;width:100%;aspect-ratio:486/784;object-fit:cover;border-radius:14px;
+  box-shadow:0 0 0 5px #F8F1E4, 0 14px 26px rgba(90,60,35,.25)}
+.num{position:absolute;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 35%,#FFFCF4,#F2E8D6);border:2px solid var(--gold2);
+  font-family:Cormorant,serif;font-weight:700;font-size:58px;line-height:1;color:var(--ink);
+  box-shadow:0 6px 14px rgba(90,60,35,.25)}
+.num span{transform:translateY(-3px)}
+#s2 .grid{top:412px;left:92px;right:92px;column-gap:26px;row-gap:30px}
+#s2 .head{top:128px}
+#s2 .num{left:50%;top:50%;transform:translate(-50%,-50%)}
+#s4 .grid{top:350px;column-gap:26px;row-gap:62px}
+#s4 .num{left:50%;bottom:-36px;transform:translateX(-50%);width:76px;height:76px;font-size:50px}
+.foot{position:absolute;left:0;right:0;z-index:5;text-align:center}
+.foot b{display:block;font-weight:800;font-size:33px;color:var(--ink)}
+.foot>span{display:block;font-weight:600;font-size:26px;color:var(--ink2);margin-top:6px}
+.foot.serif-i{font-family:Cormorant,serif;font-style:italic;font-weight:600;font-size:42px;color:var(--ink)}
+
+/* ---------- 3. QUESTIONS ---------- */
+#s3 .head{top:140px}
+#s3 .title{font-size:68px}
+.qs{position:absolute;left:64px;right:64px;top:300px;display:flex;flex-direction:column;gap:28px;z-index:4}
+.q{position:relative;background:var(--paper);border-radius:30px;padding:32px 40px 32px 152px;
+  box-shadow:0 12px 30px rgba(120,90,60,.13);border:2px solid rgba(217,190,140,.7)}
+.q .n{position:absolute;left:30px;top:30px;width:94px;height:94px;border-radius:50%;background:var(--c);
+  display:grid;place-items:center;font-family:Cormorant,serif;font-weight:700;font-size:64px;color:#fff;
+  box-shadow:0 0 0 6px var(--paper), 0 0 0 8px var(--c)}
+.q .n span{transform:translateY(-4px)}
+.q h3{font-family:Cormorant,serif;font-weight:700;font-size:46px;line-height:1.02;color:var(--ink)}
+.q p{font-weight:600;font-size:29px;line-height:1.38;margin-top:12px;color:var(--ink2)}
+.q1{--c:var(--sage2)} .q2{--c:var(--rose2)} .q3{--c:var(--blue2)}
 
 /* ---------- 5. CTA ---------- */
-.cta5{background:
-  radial-gradient(circle at 15% 10%, #FFE9A6 0 200px, transparent 201px),
-  radial-gradient(circle at 100% 40%, #FFC9D6 0 170px, transparent 171px),
-  radial-gradient(circle at 0% 100%, #C6EEFF 0 230px, transparent 231px),
-  linear-gradient(165deg,#FFF6E4,#FFE6C2)}
-.fan{position:absolute;left:0;right:0;top:86px;height:430px;z-index:2}
-.fan img{position:absolute;top:0;width:220px;border-radius:16px;box-shadow:0 0 0 6px #fff,0 16px 30px rgba(90,40,10,.3)}
-.say{position:absolute;left:70px;right:70px;top:560px;z-index:3;background:#fff;border-radius:48px;
-  padding:52px 54px 50px;text-align:center;box-shadow:0 14px 0 #FFC46B, 0 30px 60px rgba(120,60,20,.18)}
-.say::after{content:"";position:absolute;left:120px;bottom:-40px;width:70px;height:70px;background:#fff;
-  clip-path:polygon(0 0,100% 0,10% 100%)}
-.say h2{font-weight:900;font-size:68px;line-height:1.05}
-.say p{font-weight:700;font-size:36px;line-height:1.36;margin-top:22px;color:var(--ink2)}
-.say p b{color:var(--coral);font-weight:900}
-.actions{position:absolute;left:70px;right:70px;bottom:110px;display:flex;gap:22px;z-index:3}
-.actions div{flex:1;border-radius:34px;padding:22px 10px 20px;text-align:center;font-weight:900;font-size:31px;color:#fff}
-.actions .emoji{display:block;font-size:54px;margin-bottom:8px}
-.a1{background:#FF8A3D;box-shadow:0 10px 0 #D9651C}.a2{background:#FF6F8A;box-shadow:0 10px 0 #D94865}.a3{background:#3DB7E4;box-shadow:0 10px 0 #1F8EB8}
-.arrow{position:absolute;right:120px;bottom:268px;font-size:58px;color:var(--orange);z-index:3;transform:rotate(-6deg)}
+.trio{position:absolute;left:0;right:0;top:130px;height:440px;z-index:3}
+.trio img{position:absolute;top:30px;width:214px;border-radius:14px;box-shadow:0 0 0 5px #F8F1E4,0 16px 30px rgba(90,60,35,.28)}
+.say{position:absolute;left:80px;right:80px;top:625px;z-index:4;background:var(--paper);border-radius:40px;
+  padding:46px 54px 46px;text-align:center;box-shadow:0 14px 34px rgba(120,90,60,.16);border:2px solid rgba(217,190,140,.7)}
+.say .title{font-size:70px;text-transform:none;letter-spacing:0}
+.say p{font-weight:600;font-size:33px;line-height:1.4;margin-top:20px;color:var(--ink2)}
+.say p b{color:var(--rose2);font-weight:800}
+.say p strong{display:block;color:var(--ink);font-weight:800;margin-top:12px}
+.actions{position:absolute;left:170px;right:170px;bottom:130px;display:flex;gap:26px;z-index:4}
+.actions div{flex:1;border-radius:26px;padding:20px 8px 18px;text-align:center;font-weight:800;font-size:27px;color:#fff;
+  background:var(--c);box-shadow:0 8px 20px rgba(90,60,35,.18)}
+.actions svg{display:block;margin:0 auto 6px;width:46px;height:46px}
+.a1{--c:var(--sage2)}.a2{--c:var(--rose2)}.a3{--c:var(--blue2)}
 </style>
 </head>
 <body>
 
 <!-- 1. COVER -->
-<section class="slide cover" id="s1">
-  <div class="bubble" style="left:40px;top:120px;transform:rotate(-10deg)"><span class="emoji">🧸</span></div>
-  <div class="bubble" style="right:46px;top:600px;width:124px;height:124px;font-size:68px;transform:rotate(12deg)"><span class="emoji">✨</span></div>
-  <div class="panel">
-    <span class="tag">Практика з МАК</span>
-    <h1>Діалог із <span class="hl">внутрішньою</span> <span class="hl">дитиною</span>
-      <span class="sub">поговоримо? <span class="emoji" style="font-size:72px">🧸✨</span></span></h1>
+<section class="slide" id="s1" data-deco="cover">
+  <div class="head">
+    <div class="kicker">Практика з МАК</div>
+    <div class="title">Діалог<br>із внутрішньою дитиною<em>поговоримо? <span class="emoji" style="font-size:64px">🧸✨</span></em></div>
   </div>
-  <div class="cta">Обери 3 карти і дізнайся, чого ти потребуєш прямо&nbsp;зараз <span class="emoji">👉</span></div>
+  <div class="ribbon">Обери 3 карти і дізнайся, чого ти потребуєш прямо зараз <span class="emoji">👉</span></div>
+  <div class="fan">
+    <img src="assets/closed_7.jpg" style="transform:rotate(-27deg)">
+    <img src="assets/closed_3.jpg" style="transform:rotate(-18deg)">
+    <img src="assets/closed_5.jpg" style="transform:rotate(-9deg)">
+    <img src="assets/closed_1.jpg" style="transform:rotate(0deg)">
+    <img src="assets/closed_4.jpg" style="transform:rotate(9deg)">
+    <img src="assets/closed_6.jpg" style="transform:rotate(18deg)">
+    <img src="assets/closed_8.jpg" style="transform:rotate(27deg)">
+  </div>
   <div class="pager"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </section>
 
-<!-- 2. QUESTIONS -->
-<section class="slide warm dots" id="s2">
-  <div class="star" style="--s:56px;--c:#FFC83D;left:70px;top:150px"></div>
-  <div class="star" style="--s:38px;--c:#FF9EB5;right:90px;top:90px"></div>
+<!-- 2. BLIND CHOICE -->
+<section class="slide" id="s2" data-deco="choice">
   <div class="head">
-    <div class="hand kicker">три запитання до карт</div>
-    <h2>Як прочитати свої 3&nbsp;карти? <span class="emoji">✨</span></h2>
+    <div class="kicker">Вибір у закриту</div>
+    <div class="title">Обери 3 карти</div>
+    <p>Зроби глибокий вдих і інтуїтивно обери<br>3 цифри від 1 до 8</p>
+    <p class="small">по одній на кожне запитання з наступного слайда</p>
+  </div>
+  <div class="grid">
+    <div class="card"><img src="assets/closed_1.jpg"><div class="num"><span>1</span></div></div>
+    <div class="card"><img src="assets/closed_2.jpg"><div class="num"><span>2</span></div></div>
+    <div class="card"><img src="assets/closed_3.jpg"><div class="num"><span>3</span></div></div>
+    <div class="card"><img src="assets/closed_4.jpg"><div class="num"><span>4</span></div></div>
+    <div class="card"><img src="assets/closed_5.jpg"><div class="num"><span>5</span></div></div>
+    <div class="card"><img src="assets/closed_6.jpg"><div class="num"><span>6</span></div></div>
+    <div class="card"><img src="assets/closed_7.jpg"><div class="num"><span>7</span></div></div>
+    <div class="card"><img src="assets/closed_8.jpg"><div class="num"><span>8</span></div></div>
+  </div>
+  <div class="foot" style="bottom:92px"><b>Запам’ятай свої цифри <span class="emoji">✨</span></b><span>і гортай далі →</span></div>
+  <div class="pager"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- 3. QUESTIONS -->
+<section class="slide" id="s3" data-deco="questions">
+  <div class="head">
+    <div class="kicker">Твої 3 карти</div>
+    <div class="title">Як їх прочитати? <span class="emoji" style="font-size:52px">✨</span></div>
   </div>
   <div class="qs">
-    <div class="q q1"><div class="n">1</div>
+    <div class="q q1"><div class="n"><span>1</span></div>
       <h3>Стан моєї внутрішньої дитини</h3>
       <p>Які почуття, асоціації, метафори чи спогади піднімаються? Можливо, з’являються якісь відчуття в тілі? Можеш записати їх і/або просто дати собі відчути.</p></div>
-    <div class="q q2"><div class="n">2</div>
+    <div class="q q2"><div class="n"><span>2</span></div>
       <h3>Чого моїй внутрішній дитині зараз бракує найбільше?</h3>
       <p>Яку потребу я давно відкладаю? Прислухайся до своїх почуттів і тілесних відчуттів: що ти бачиш на картинці, які асоціації вона викликає? Дай волю фантазії…</p></div>
-    <div class="q q3"><div class="n">3</div>
+    <div class="q q3"><div class="n"><span>3</span></div>
       <h3>Чим підтримати свою внутрішню дитину вже тут і зараз?</h3>
       <p>Подивись на картинку й дай своїй підсвідомості говорити.</p></div>
   </div>
-  <div class="pager"><i></i><i class="on"></i><i></i><i></i><i></i></div>
-  <div class="swipe">далі <span class="emoji">👉</span></div>
-</section>
-
-<!-- 3. CLOSED -->
-<section class="slide warm dots" id="s3">
-  <div class="star" style="--s:50px;--c:#FFC83D;right:60px;top:40px"></div>
-  <div class="star" style="--s:34px;--c:#5EC4EA;left:96px;top:70px"></div>
-  <div class="head">
-    <div class="hand kicker">вибір у закриту</div>
-    <h2>Зроби глибокий вдих <span class="emoji">🌬️</span></h2>
-    <p>і інтуїтивно обери <b>3 цифри від 1 до 8</b> —<br>по одній на кожне запитання з попереднього слайда</p>
-  </div>
-  <div class="grid">
-    <div class="card"><img src="assets/closed_1.jpg"><div class="num">1</div></div>
-    <div class="card"><img src="assets/closed_2.jpg"><div class="num">2</div></div>
-    <div class="card"><img src="assets/closed_3.jpg"><div class="num">3</div></div>
-    <div class="card"><img src="assets/closed_4.jpg"><div class="num">4</div></div>
-    <div class="card"><img src="assets/closed_5.jpg"><div class="num">5</div></div>
-    <div class="card"><img src="assets/closed_6.jpg"><div class="num">6</div></div>
-    <div class="card"><img src="assets/closed_7.jpg"><div class="num">7</div></div>
-    <div class="card"><img src="assets/closed_8.jpg"><div class="num">8</div></div>
-  </div>
-  <div class="note">Запам’ятай свої цифри <span class="emoji">✍️</span> і гортай далі <span class="emoji">👉</span></div>
   <div class="pager"><i></i><i></i><i class="on"></i><i></i><i></i></div>
 </section>
 
 <!-- 4. OPEN -->
-<section class="slide warm dots" id="s4">
-  <div class="star" style="--s:52px;--c:#FF9EB5;left:80px;top:110px"></div>
-  <div class="star" style="--s:36px;--c:#FFC83D;right:100px;top:80px"></div>
-  <div class="head">
-    <div class="hand kicker">а тепер — відкриваємо</div>
-    <h2>Твої карти <span class="emoji">🎁</span></h2>
-    <p>Знайди свої 3 цифри й подивись,<br>що відгукується саме тобі</p>
+<section class="slide" id="s4" data-deco="open">
+  <div class="head" style="top:120px">
+    <div class="kicker">А тепер — відкриваємо</div>
+    <div class="title" style="font-size:76px">Твої карти</div>
+    <p style="font-size:30px;margin-top:12px">Знайди свої 3 цифри й подивись, що відгукується</p>
   </div>
   <div class="grid">
-    <div class="card"><img src="assets/open_1.jpg"><div class="num">1</div></div>
-    <div class="card"><img src="assets/open_2.jpg"><div class="num">2</div></div>
-    <div class="card"><img src="assets/open_3.jpg"><div class="num">3</div></div>
-    <div class="card"><img src="assets/open_4.jpg"><div class="num">4</div></div>
-    <div class="card"><img src="assets/open_5.jpg"><div class="num">5</div></div>
-    <div class="card"><img src="assets/open_6.jpg"><div class="num">6</div></div>
-    <div class="card"><img src="assets/open_7.jpg"><div class="num">7</div></div>
-    <div class="card"><img src="assets/open_8.jpg"><div class="num">8</div></div>
+    <div class="card"><img src="assets/open_1.jpg"><div class="num"><span>1</span></div></div>
+    <div class="card"><img src="assets/open_2.jpg"><div class="num"><span>2</span></div></div>
+    <div class="card"><img src="assets/open_3.jpg"><div class="num"><span>3</span></div></div>
+    <div class="card"><img src="assets/open_4.jpg"><div class="num"><span>4</span></div></div>
+    <div class="card"><img src="assets/open_5.jpg"><div class="num"><span>5</span></div></div>
+    <div class="card"><img src="assets/open_6.jpg"><div class="num"><span>6</span></div></div>
+    <div class="card"><img src="assets/open_7.jpg"><div class="num"><span>7</span></div></div>
+    <div class="card"><img src="assets/open_8.jpg"><div class="num"><span>8</span></div></div>
   </div>
-  <div class="note">Твій шлях: стан → потреба → ресурс <span class="emoji">💛</span></div>
+  <div class="foot serif-i" style="bottom:92px">стан → потреба → ресурс</div>
   <div class="pager"><i></i><i></i><i></i><i class="on"></i><i></i></div>
 </section>
 
 <!-- 5. CTA -->
-<section class="slide cta5 dots" id="s5">
-  <div class="fan">
-    <img src="assets/open_4.jpg" style="left:180px;top:60px;transform:rotate(-14deg)">
-    <img src="assets/open_8.jpg" style="left:680px;top:60px;transform:rotate(14deg)">
-    <img src="assets/open_2.jpg" style="left:430px;top:0;transform:rotate(0deg);z-index:2">
+<section class="slide" id="s5" data-deco="cta">
+  <div class="trio">
+    <img src="assets/open_4.jpg" style="left:215px;top:60px;transform:rotate(-13deg)">
+    <img src="assets/open_8.jpg" style="left:651px;top:60px;transform:rotate(13deg)">
+    <img src="assets/open_2.jpg" style="left:433px;top:20px;z-index:2">
   </div>
-  <div class="star" style="--s:60px;--c:#FFC83D;left:90px;top:110px"></div>
-  <div class="star" style="--s:42px;--c:#FF6F8A;right:96px;top:90px"></div>
-  <div class="star" style="--s:34px;--c:#5EC4EA;right:150px;top:430px"></div>
   <div class="say">
-    <h2>Як тобі практика? <span class="emoji">🥰</span></h2>
-    <p>Поділися в коментарях <b>цифрою ресурсної карти №3</b> або одним словом — що вдалося відчути?<br><b style="color:var(--ink)">Став лайк і підписуйся</b> <span class="emoji">👇</span></p>
+    <div class="title">Як тобі практика?</div>
+    <p>Поділися в коментарях <b>цифрою ресурсної карти №3</b> або одним словом — що вдалося відчути?
+      <strong>Став лайк і підписуйся <span class="emoji">👇</span></strong></p>
   </div>
   <div class="actions">
-    <div class="a1"><span class="emoji">💬</span>коментар</div>
-    <div class="a2"><span class="emoji">❤️</span>лайк</div>
-    <div class="a3"><span class="emoji">🔔</span>підписка</div>
+    <div class="a1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>коментар</div>
+    <div class="a2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>лайк</div>
+    <div class="a3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>підписка</div>
   </div>
   <div class="pager"><i></i><i></i><i></i><i></i><i class="on"></i></div>
 </section>
 
+<script>
+// ---------- hand-made cozy Christmas decorations (SVG) ----------
+const NS='http://www.w3.org/2000/svg';
+function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
+const R=rnd(7);
+
+function sprig(x,y,len,rot,col1='#9DB39A',col2='#86A184',w=4){
+  let g=`<g transform="translate(${x},${y}) rotate(${rot})" stroke-linecap="round" fill="none">`;
+  g+=`<path d="M0 0 Q ${len*.5} ${-len*.06} ${len} 0" stroke="#8A7458" stroke-width="${w*0.9}"/>`;
+  const n=Math.round(len/9);
+  for(let i=1;i<n;i++){
+    const t=i/n, px=len*t, py=-len*.06*Math.sin(Math.PI*t)*1.0, L=(30-16*t)*(len/220+.4);
+    for(const s of [-1,1]){
+      const a=(s*52)*Math.PI/180, c=(i+s)%3?col1:col2;
+      g+=`<line x1="${px}" y1="${py}" x2="${px+Math.cos(a)*L}" y2="${py+Math.sin(a)*L}" stroke="${c}" stroke-width="${w}"/>`;
+    }
+  }
+  return g+'</g>';
+}
+function berries(x,y,s=1){
+  let g='';[[0,0],[16,-8],[10,14],[-12,10]].forEach(([dx,dy],i)=>{
+    g+=`<circle cx="${x+dx*s}" cy="${y+dy*s}" r="${(9-i)*s}" fill="${i%2?'#C98E88':'#D9A49D'}"/><circle cx="${x+dx*s-3*s}" cy="${y+dy*s-3*s}" r="${2.4*s}" fill="#fff" opacity=".7"/>`});
+  return g;
+}
+function flake(x,y,r,op=.85){
+  let g=`<g transform="translate(${x},${y})" stroke="#fff" stroke-width="${Math.max(2,r/9)}" stroke-linecap="round" opacity="${op}">`;
+  for(let k=0;k<6;k++){g+=`<g transform="rotate(${k*60})"><line x1="0" y1="0" x2="0" y2="${-r}"/><line x1="0" y1="${-r*.55}" x2="${r*.25}" y2="${-r*.8}"/><line x1="0" y1="${-r*.55}" x2="${-r*.25}" y2="${-r*.8}"/></g>`}
+  return g+'</g>';
+}
+function dot(x,y,r){return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8"/>`}
+function garland(y0=60,amp=46,count=13){
+  let d=`M -20 ${y0}`, g='';
+  const seg=1120/3;
+  for(let i=0;i<3;i++){const x1=-20+seg*i;d+=` Q ${x1+seg/2} ${y0+amp*2} ${x1+seg} ${y0}`;}
+  g+=`<path d="${d}" stroke="#7D6A55" stroke-width="2.4" fill="none" opacity=".75"/>`;
+  for(let i=0;i<count;i++){
+    const t=(i+.5)/count, xx=-20+1120*t, local=(t*3)%1, yy=y0+amp*2*2*local*(1-local)+12;
+    g+=`<circle cx="${xx}" cy="${yy}" r="34" fill="url(#glow)"/><ellipse cx="${xx}" cy="${yy}" rx="7.5" ry="10" fill="#FFE7B0"/><rect x="${xx-4}" y="${yy-16}" width="8" height="7" rx="2" fill="#8A7458"/>`;
+  }
+  return g;
+}
+function candle(x,y,h=170,w=86){
+  return `<circle cx="${x}" cy="${y-h-30}" r="150" fill="url(#glowBig)"/>
+  <ellipse cx="${x}" cy="${y+6}" rx="${w*.85}" ry="16" fill="rgba(90,60,35,.18)"/>
+  <rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="10" fill="url(#wax)"/>
+  <ellipse cx="${x}" cy="${y-h}" rx="${w/2}" ry="12" fill="#FFF8EA"/>
+  <line x1="${x}" y1="${y-h}" x2="${x}" y2="${y-h-14}" stroke="#4A3A2A" stroke-width="3"/>
+  <path d="M ${x} ${y-h-62} C ${x+16} ${y-h-34}, ${x+12} ${y-h-12}, ${x} ${y-h-10} C ${x-12} ${y-h-12}, ${x-16} ${y-h-34}, ${x} ${y-h-62} Z" fill="url(#flame)"/>`;
+}
+function mug(x,y,r=110){
+  return `<ellipse cx="${x+8}" cy="${y+14}" rx="${r+8}" ry="${r+8}" fill="rgba(90,60,35,.16)"/>
+  <path d="M ${x+r*.85} ${y-r*.35} q ${r*.55} ${r*.05} ${r*.5} ${r*.4} q -.05 ${r*.35} ${-r*.5} ${r*.32}" stroke="#F4EBDD" stroke-width="${r*.16}" fill="none" stroke-linecap="round"/>
+  <circle cx="${x}" cy="${y}" r="${r}" fill="#F7F0E4"/><circle cx="${x}" cy="${y}" r="${r*.82}" fill="#A87A4F"/>
+  <circle cx="${x}" cy="${y}" r="${r*.82}" fill="url(#tea)"/>`;
+}
+function bokeh(list){return list.map(([x,y,r,o])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF1D2" opacity="${o}" filter="url(#blur)"/>`).join('')}
+function snow(n,box){let g='';for(let i=0;i<n;i++){const x=box[0]+R()*(box[2]-box[0]),y=box[1]+R()*(box[3]-box[1]);g+=R()<.35?flake(x,y,10+R()*12,.75):dot(x,y,2+R()*3.5)}return g}
+const defs=`<defs>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowBig"><stop offset="0" stop-color="#FFE2A6" stop-opacity=".85"/><stop offset=".45" stop-color="#FFE9C2" stop-opacity=".35"/><stop offset="1" stop-color="#FFF3DD" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#EFE2CC"/><stop offset=".5" stop-color="#FFF8EC"/><stop offset="1" stop-color="#E6D6BC"/></linearGradient>
+  <radialGradient id="flame" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".45" stop-color="#FFD978"/><stop offset="1" stop-color="#F2A44A"/></radialGradient>
+  <radialGradient id="tea" cx=".4" cy=".35"><stop offset="0" stop-color="#C79A6B"/><stop offset=".7" stop-color="#9C6E45"/><stop offset="1" stop-color="#7E5534"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>`;
+const corners=(side,y,big=1)=>{ // fir cluster in a corner
+  const L=side==='l';const x=L?-20:1100, f=L?1:-1;
+  return sprig(x,y,250*big,L?-28:208)+sprig(x,y+60,230*big,L?-2:182,'#AFC3AB','#94AD92')+sprig(x+f*10,y+120,200*big,L?22:158)+berries(x+f*150*big,y+40,1.1);
+};
+const D={
+  cover:()=>garland(40,40)+bokeh([[160,560,50,.5],[930,470,40,.45],[880,640,60,.35]])+corners('l',1180,1)+corners('r',1180,1)+snow(26,[40,120,1040,600]),
+  choice:()=>garland(30,36)+candle(990,300,150,78)+bokeh([[90,330,45,.4]])+mug(70,1290,115)+corners('r',1230,.9)+snow(18,[40,90,1040,420]),
+  questions:()=>garland(30,36)+corners('l',1290,.85)+corners('r',1290,.85)+snow(14,[40,90,1040,280])+snow(10,[40,1180,1040,1320]),
+  open:()=>garland(26,34)+corners('l',1290,.8)+candle(1018,1350,92,60)+snow(14,[40,80,1040,330]),
+  cta:()=>garland(30,36)+bokeh([[130,420,50,.45],[960,360,46,.4]])+candle(1000,1300,140,72)+corners('l',1260,.95)+snow(24,[40,90,1040,600]),
+};
+document.querySelectorAll('.slide').forEach(s=>{
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','deco');svg.setAttribute('viewBox','0 0 1080 1350');
+  svg.innerHTML=defs+D[s.dataset.deco]();s.prepend(svg);
+});
+</script>
 </body>
 </html>
