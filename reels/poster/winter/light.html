@@ -31,6 +31,7 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 .frame2{position:absolute;left:128px;right:128px;z-index:2;border:2px dashed rgba(192,38,45,.45);border-radius:34px;pointer-events:none}
 .flakes{position:absolute;inset:0;z-index:3;pointer-events:none}
 .flakes span{position:absolute;color:#fff;line-height:1;text-shadow:0 0 6px rgba(120,160,220,.9),0 0 2px rgba(80,120,190,.8);transform:translate(-50%,-50%)}
+.corner{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(30,40,60,.25))}
 .holly{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -47,13 +48,13 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 <!-- 4:5 -->
 <section class="p" style="height:1350px;background-size:1080px auto;background-position:0 -420px">
  <div class="panel" style="top:50px;height:1070px"></div>
+ <img class="corner" src="corner.png" style="left:78px;top:26px;width:270px">
+ <img class="corner" src="corner.png" style="right:78px;top:26px;width:270px;transform:scaleX(-1)">
+ <img class="corner" src="corner.png" style="left:78px;top:864px;width:270px;transform:scaleY(-1)">
+ <img class="corner" src="corner.png" style="right:78px;top:864px;width:270px;transform:scale(-1,-1)">
  <div class="frame" style="top:44px;height:1082px"></div>
  <div class="frame2" style="top:68px;height:1034px"></div>
  <div class="flakes" data-t="44" data-h="1082"></div>
- <svg class="holly" width="190" height="130" style="left:52px;top:-12px;transform:rotate(-28deg)"><use href="#hol"/></svg>
- <svg class="holly" width="190" height="130" style="right:52px;top:1050px;transform:rotate(152deg)"><use href="#hol"/></svg>
- <svg class="holly" width="190" height="130" style="right:52px;top:-12px;transform:scaleX(-1) rotate(-28deg)"><use href="#hol"/></svg>
- <svg class="holly" width="190" height="130" style="left:52px;top:1050px;transform:scaleX(-1) rotate(152deg)"><use href="#hol"/></svg>
  
  <div class="c sh" style="top:50px;height:1070px;padding:26px 0">
   <div class="grp"><div class="small" style="font-size:19px">група підтримки</div>
@@ -74,13 +75,13 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 <!-- 9:16 -->
 <section class="p" style="height:1920px;background-size:1080px 1920px">
  <div class="panel" style="top:150px;height:1320px"></div>
+ <img class="corner" src="corner.png" style="left:78px;top:126px;width:300px">
+ <img class="corner" src="corner.png" style="right:78px;top:126px;width:300px;transform:scaleX(-1)">
+ <img class="corner" src="corner.png" style="left:78px;top:1183px;width:300px;transform:scaleY(-1)">
+ <img class="corner" src="corner.png" style="right:78px;top:1183px;width:300px;transform:scale(-1,-1)">
  <div class="frame" style="top:144px;height:1332px"></div>
  <div class="frame2" style="top:168px;height:1284px"></div>
  <div class="flakes" data-t="144" data-h="1332"></div>
- <svg class="holly" width="190" height="130" style="left:52px;top:88px;transform:rotate(-28deg)"><use href="#hol"/></svg>
- <svg class="holly" width="190" height="130" style="right:52px;top:1400px;transform:rotate(152deg)"><use href="#hol"/></svg>
- <svg class="holly" width="190" height="130" style="right:52px;top:88px;transform:scaleX(-1) rotate(-28deg)"><use href="#hol"/></svg>
- <svg class="holly" width="190" height="130" style="left:52px;top:1400px;transform:scaleX(-1) rotate(152deg)"><use href="#hol"/></svg>
  
  <div class="c sh" style="top:150px;height:1320px;padding:34px 0">
   <div class="grp"><div class="small" style="font-size:21px">група підтримки</div>
