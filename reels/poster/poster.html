@@ -1,0 +1,127 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--ink:#3b2c22;--soft:#5e4838;--terra:#a5583e;--gold:#f0b77c;--milk:#f7f0e6;--sage:#7d8f6e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:Manrope,sans-serif;color:var(--ink)}
+section.p{width:1080px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;
+ background:radial-gradient(ellipse at 50% 0%,#fffaf2 0%,#f7efe3 45%,#eddcc6 100%)}
+.bg{position:absolute;inset:-40px;background:url(../carousel/photos/golden.jpg) center/cover;filter:blur(30px) saturate(1.1) sepia(.25);opacity:.16}
+.p>*:not(.bg):not(.glow){position:relative;z-index:2}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(240,183,124,.55),transparent 70%);z-index:1}
+.kick{font-size:27px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--terra)}
+.brand{font-family:"Marck Script",cursive;color:var(--ink);line-height:1}
+.sub{font-size:28px;color:var(--soft);font-weight:500}
+.free{display:inline-block;background:var(--terra);color:#fff8ef;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px}
+.title{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--ink);line-height:.95}
+.title i{font-family:"Marck Script",cursive;font-style:normal;color:var(--terra);font-weight:400;display:block}
+.when{background:#33241a;color:#fff6ea;border-radius:34px;box-shadow:0 20px 50px rgba(51,36,26,.3);display:flex;align-items:center}
+.when .d{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);line-height:.9}
+.when .d small{display:block;font-family:Manrope;font-size:26px;letter-spacing:.26em;font-weight:700;color:#e9d6c0;margin-top:10px}
+.when .t{text-align:left;border-left:2px solid rgba(240,183,124,.45)}
+.when .t b{display:block;font-weight:800;color:#fff}
+.when .t span{display:block;color:#e9d6c0;font-weight:500}
+.zoom{display:inline-flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.1em;color:#fff;background:#2d8cff;border-radius:999px}
+.hosts{display:flex;justify-content:center;gap:28px;width:100%}
+.h{flex:1;display:flex;flex-direction:column;align-items:center}
+.ph{position:relative;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fbe6c9,#e8c9a5);border:8px solid #fffaf2;box-shadow:0 14px 36px rgba(60,35,20,.22)}
+.ph img{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+.lab{background:#fffaf2;border-radius:18px;box-shadow:0 8px 22px rgba(60,35,20,.12);margin-top:-26px;position:relative}
+.lab .n{font-family:"Marck Script",cursive;color:var(--ink);line-height:1.05}
+.lab .r{color:var(--soft);font-weight:500;line-height:1.38}
+.cta{font-weight:700;color:var(--ink)}
+.about{color:var(--soft);font-weight:500;line-height:1.45}
+.about b{color:var(--ink);font-weight:700}
+.f45 .about{font-size:25px;margin-top:30px}
+.f916 .about{font-size:29px;margin-top:44px}
+.cta em{font-style:normal;color:var(--terra)}
+.heart{color:var(--terra)}
+.line{display:flex;align-items:center;gap:18px;color:var(--terra);font-size:26px}
+.line:before,.line:after{content:"";width:120px;height:1.5px;background:rgba(165,88,62,.5)}
+
+/* 4:5 */
+.f45{height:1350px;padding:62px 70px 54px}
+.f45 .kick{font-size:23px}
+.f45 .brand{font-size:66px;margin:10px 0 2px}
+.f45 .free{font-size:22px;padding:11px 26px;margin:20px 0 12px}
+.f45 .title{font-size:96px}
+.f45 .title i{font-size:104px;margin-top:-6px}
+.f45 .when{margin-top:22px;padding:26px 40px}
+.f45 .when .d{font-size:92px;padding-right:36px}
+.f45 .when .t{padding-left:36px}
+.f45 .when .t b{font-size:44px}
+.f45 .when .t span{font-size:24px;margin-top:2px}
+.f45 .when .t b+span{margin-bottom:10px}
+.f45 .hosts{margin-top:30px}
+.f45 .ph{width:250px;height:250px}
+.f45 .lab{padding:16px 18px 14px;width:420px}
+.f45 .lab .n{font-size:42px}
+.f45 .lab .r{font-size:19.5px}
+.f45 .bottom{margin-top:auto;display:flex;align-items:center;gap:22px}
+.f45 .zoom{font-size:24px;padding:12px 26px}
+.f45 .cta{font-size:26px}
+
+/* 9:16 */
+.f916{height:1920px;padding:220px 80px 300px}
+.f916 .kick{font-size:26px}
+.f916 .brand{font-size:84px;margin:14px 0 4px}
+.f916 .sub{font-size:30px}
+.f916 .free{font-size:26px;padding:14px 32px;margin:34px 0 18px}
+.f916 .title{font-size:120px}
+.f916 .title i{font-size:128px;margin-top:-4px}
+.f916 .when{margin-top:36px;padding:34px 46px}
+.f916 .when .d{font-size:116px;padding-right:40px}
+.f916 .when .t{padding-left:40px}
+.f916 .when .t b{font-size:54px}
+.f916 .when .t span{font-size:28px;margin-top:2px}
+.f916 .when .t b+span{margin-bottom:12px}
+.f916 .hosts{margin-top:52px}
+.f916 .ph{width:290px;height:290px}
+.f916 .lab{padding:18px 18px 16px;width:440px}
+.f916 .lab .n{font-size:46px}
+.f916 .lab .r{font-size:21px}
+.f916 .zoom{font-size:28px;padding:14px 32px;margin-top:40px}
+.f916 .cta{font-size:30px;margin-top:22px}
+</style></head><body>
+
+<template id="hosts">
+ <div class="hosts">
+  <div class="h"><div class="ph"><img src="../carousel/photos/marina_cut.png" style="width:118%;bottom:-18%"></div>
+   <div class="lab"><div class="n">Марина Сорокопуд</div><div class="r">гештальт-практикиня,<br>сімейна системна терапія,<br>ведуча груп підтримки</div></div></div>
+  <div class="h"><div class="ph"><img src="../carousel/photos/anna_cut.png" style="width:104%;bottom:-36%"></div>
+   <div class="lab"><div class="n">Анна Терлецька</div><div class="r">психологиня, гештальт-терапевтка,<br>сімейна системна терапевтка,<br>групова терапевтка</div></div></div>
+ </div>
+</template>
+
+<section class="p f45">
+ <div class="bg"></div><div class="glow" style="width:700px;height:700px;left:-260px;top:-260px"></div><div class="glow" style="width:600px;height:600px;right:-240px;bottom:200px"></div>
+ <div class="kick">група підтримки · відновлення · самопізнання</div>
+ <div class="brand">«Дихай. Відчувай. Живи»</div>
+ <div class="free">Сьогодні · безкоштовно</div>
+ <div class="title">Зустріч-<i>знайомство</i></div>
+ <div class="when"><div class="d">18<small>ГРУДНЯ</small></div>
+  <div class="t"><b>19:00</b><span>за Києвом</span><b>18:00</b><span>Польща · Німеччина</span></div></div>
+ <div class="slot"></div>
+ <div class="about">Познайомимось, розкажемо про формат групи<br>і відповімо на ваші запитання. <b>Приєднуйтесь!</b></div>
+ <div class="bottom"><div class="zoom">● ZOOM</div><div class="cta">Посилання — <em>у директ</em> ♡</div></div>
+</section>
+
+<section class="p f916">
+ <div class="bg"></div><div class="glow" style="width:800px;height:800px;left:-300px;top:-200px"></div><div class="glow" style="width:700px;height:700px;right:-280px;bottom:300px"></div>
+ <div class="kick">група підтримки</div>
+ <div class="brand">«Дихай. Відчувай. Живи»</div>
+ <div class="sub">простір підтримки, відновлення та самопізнання</div>
+ <div class="free">Сьогодні · безкоштовно</div>
+ <div class="title">Зустріч-<i>знайомство</i></div>
+ <div class="when"><div class="d">18<small>ГРУДНЯ</small></div>
+  <div class="t"><b>19:00</b><span>за Києвом</span><b>18:00</b><span>Польща · Німеччина</span></div></div>
+ <div class="slot"></div>
+ <div class="about">Познайомимось, розкажемо про формат групи<br>і відповімо на ваші запитання. <b>Приєднуйтесь!</b></div>
+ <div class="zoom">● ZOOM</div>
+ <div class="cta">Посилання — <em>у директ</em> ♡</div>
+</section>
+<script>
+const t=document.getElementById('hosts');
+document.querySelectorAll('.slot').forEach(s=>s.replaceWith(t.content.cloneNode(true)));
+</script>
+</body></html>
