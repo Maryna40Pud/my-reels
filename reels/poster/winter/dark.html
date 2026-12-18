@@ -61,6 +61,11 @@ body.nopanel .when,body.transp .when{text-shadow:0 0 8px #fff,0 0 16px #fff,0 0 
 .cta{color:#fff}.cta em{color:#f4c97a}
 .pill{border:2px solid rgba(255,220,170,.55);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .corner{filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+
+body.nopanel .c{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6)}
+body.nopanel .h{background:rgba(10,20,45,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .cta{background:rgba(10,20,45,.55);border-radius:22px;padding:10px 0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .when{text-shadow:0 2px 8px #000,0 0 18px rgba(0,0,0,.8)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
  <filter id="snowy" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
@@ -115,7 +120,7 @@ body.nopanel .when,body.transp .when{text-shadow:0 0 8px #fff,0 0 16px #fff,0 0 
  </div>
 </section>
 <script>
-const q=location.search.slice(1); if(q) document.body.classList.add(q);
+document.body.classList.add(location.search.slice(1)||'nopanel');
 document.querySelectorAll('.eflakes').forEach(f=>{const W=1080,H=+f.dataset.h,m=34,R=80,step=50;
  const put=(x,y,k)=>{const e=document.createElement('span');e.textContent=k%2?'❅':'❄';e.style.cssText=`left:${x}px;top:${y}px;font-size:${k%2?22:30}px`;f.appendChild(e)};
  let k=0;for(let x=m+R;x<=W-m-R;x+=step){put(x,m,k);put(x,H-m,k+1);k++}
