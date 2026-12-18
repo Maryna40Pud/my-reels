@@ -31,6 +31,10 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 .frame2{position:absolute;left:128px;right:128px;z-index:2;border:2px dashed rgba(192,38,45,.45);border-radius:34px;pointer-events:none}
 .flakes{position:absolute;inset:0;z-index:3;pointer-events:none}
 .flakes span{position:absolute;color:#fff;line-height:1;text-shadow:0 0 6px rgba(120,160,220,.9),0 0 2px rgba(80,120,190,.8);transform:translate(-50%,-50%)}
+.edge{position:absolute;inset:56px;border-radius:74px;z-index:6;pointer-events:none;box-shadow:0 0 0 140px #fdfefe,inset 0 0 36px rgba(110,155,215,.6),0 0 0 3px rgba(150,190,235,.0);filter:url(#snowy)}
+.edge2{position:absolute;inset:12px;border-radius:96px;z-index:7;pointer-events:none;border:2.5px solid rgba(120,165,225,.65)}
+.eflakes{position:absolute;inset:0;z-index:8;pointer-events:none}
+.eflakes span{position:absolute;line-height:1;color:#7aa6dc;text-shadow:0 0 4px rgba(255,255,255,1);transform:translate(-50%,-50%)}
 .corner{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(30,40,60,.25))}
 .holly{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
 </style></head><body>
@@ -47,16 +51,12 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 
 <!-- 4:5 -->
 <section class="p" style="height:1350px;background-size:1080px auto;background-position:0 -420px">
- <div class="panel" style="top:50px;height:1070px"></div>
- <img class="corner" src="corner.png" style="left:78px;top:26px;width:270px">
- <img class="corner" src="corner.png" style="right:78px;top:26px;width:270px;transform:scaleX(-1)">
- <img class="corner" src="corner.png" style="left:78px;top:864px;width:270px;transform:scaleY(-1)">
- <img class="corner" src="corner.png" style="right:78px;top:864px;width:270px;transform:scale(-1,-1)">
- <div class="frame" style="top:44px;height:1082px"></div>
- <div class="frame2" style="top:68px;height:1034px"></div>
- <div class="flakes" data-t="44" data-h="1082"></div>
+ <div class="edge"></div><div class="edge2"></div><div class="eflakes" data-h="1350"></div>
+ <div class="panel" style="top:88px;height:1030px"></div>
+ <img class="corner" src="corner.png" style="left:92px;top:62px;width:250px">
+ <img class="corner" src="corner.png" style="right:92px;top:62px;width:250px;transform:scaleX(-1)">
  
- <div class="c sh" style="top:50px;height:1070px;padding:26px 0">
+ <div class="c sh" style="top:88px;height:1030px;padding:22px 0">
   <div class="grp"><div class="small" style="font-size:19px">група підтримки</div>
   <div class="brand" style="font-size:54px;margin-top:6px">«Дихай. Відчувай. Живи»</div></div>
   <div class="pill" style="font-size:31px;padding:14px 34px">СЬОГОДНІ · БЕЗКОШТОВНО · ZOOM</div>
@@ -74,14 +74,10 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 
 <!-- 9:16 -->
 <section class="p" style="height:1920px;background-size:1080px 1920px">
+ <div class="edge"></div><div class="edge2"></div><div class="eflakes" data-h="1920"></div>
  <div class="panel" style="top:150px;height:1320px"></div>
  <img class="corner" src="corner.png" style="left:78px;top:126px;width:300px">
  <img class="corner" src="corner.png" style="right:78px;top:126px;width:300px;transform:scaleX(-1)">
- <img class="corner" src="corner.png" style="left:78px;top:1183px;width:300px;transform:scaleY(-1)">
- <img class="corner" src="corner.png" style="right:78px;top:1183px;width:300px;transform:scale(-1,-1)">
- <div class="frame" style="top:144px;height:1332px"></div>
- <div class="frame2" style="top:168px;height:1284px"></div>
- <div class="flakes" data-t="144" data-h="1332"></div>
  
  <div class="c sh" style="top:150px;height:1320px;padding:34px 0">
   <div class="grp"><div class="small" style="font-size:21px">група підтримки</div>
@@ -99,12 +95,13 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
  </div>
 </section>
 <script>
-let sd=5;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
-document.querySelectorAll('.flakes').forEach(f=>{const T=+f.dataset.t,H=+f.dataset.h,L=104,W=872;
- const pts=[];for(let k=0;k<46;k++){const side=Math.floor(rr()*4),u=rr();let x,y;
-  if(side==0){x=L+u*W;y=T}else if(side==1){x=L+u*W;y=T+H}else if(side==2){x=L;y=T+u*H}else{x=L+W;y=T+u*H}
-  x+= (rr()-.5)*16; y+=(rr()-.5)*16;
-  const e=document.createElement('span');e.textContent=rr()<.5?'❄':'❅';const z=14+rr()*rr()*30;
-  e.style.cssText=`left:${x}px;top:${y}px;font-size:${z}px;opacity:${.75+rr()*.25}`;f.appendChild(e)}});
+document.querySelectorAll('.eflakes').forEach(f=>{const W=1080,H=+f.dataset.h,m=34,R=80,step=50;
+ const put=(x,y,k)=>{const e=document.createElement('span');e.textContent=k%2?'❅':'❄';e.style.cssText=`left:${x}px;top:${y}px;font-size:${k%2?22:30}px`;f.appendChild(e)};
+ let k=0;for(let x=m+R;x<=W-m-R;x+=step){put(x,m,k);put(x,H-m,k+1);k++}
+ for(let y=m+R;y<=H-m-R;y+=step){put(m,y,k);put(W-m,y,k+1);k++}
+ [[m+R,m+R],[W-m-R,m+R],[m+R,H-m-R],[W-m-R,H-m-R]].forEach(([cx,cy],i)=>{for(let a=0;a<=3;a++){const t=Math.PI*(1+ (i==1||i==3?0.5:0)) ;}});
+ const cs=[[m+R,m+R,Math.PI,1.5*Math.PI],[W-m-R,m+R,1.5*Math.PI,2*Math.PI],[W-m-R,H-m-R,0,.5*Math.PI],[m+R,H-m-R,.5*Math.PI,Math.PI]];
+ cs.forEach(([cx,cy,a0,a1])=>{for(let j=1;j<3;j++){const a=a0+(a1-a0)*j/3;put(cx+R*Math.cos(a),cy+R*Math.sin(a),j)}});
+});
 </script>
 </body></html>
