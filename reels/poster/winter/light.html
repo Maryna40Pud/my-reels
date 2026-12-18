@@ -37,6 +37,15 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 .eflakes span{position:absolute;line-height:1;color:#fff;text-shadow:0 0 1px rgba(70,120,190,.9),0 0 3px rgba(90,140,210,.85),0 0 7px rgba(110,160,225,.7);transform:translate(-50%,-50%)}
 .corner{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(30,40,60,.25))}
 .holly{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+
+body.transp .panel{background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);border-color:rgba(255,255,255,.8)}
+body.transp .c,body.nopanel .c{text-shadow:0 0 10px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.85),0 0 3px #fff}
+body.transp .h{background:rgba(255,255,255,.6)}
+body.nopanel .panel{display:none}
+body .c .pill{text-shadow:none}
+body.nopanel .h{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .cta{background:rgba(255,255,255,.62);border-radius:22px;padding:10px 0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .when,body.transp .when{text-shadow:0 0 8px #fff,0 0 16px #fff,0 0 24px rgba(255,255,255,.9)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
  <filter id="snowy" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
@@ -95,6 +104,7 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
  </div>
 </section>
 <script>
+const q=location.search.slice(1); if(q) document.body.classList.add(q);
 document.querySelectorAll('.eflakes').forEach(f=>{const W=1080,H=+f.dataset.h,m=34,R=80,step=50;
  const put=(x,y,k)=>{const e=document.createElement('span');e.textContent=k%2?'❅':'❄';e.style.cssText=`left:${x}px;top:${y}px;font-size:${k%2?22:30}px`;f.appendChild(e)};
  let k=0;for(let x=m+R;x<=W-m-R;x+=step){put(x,m,k);put(x,H-m,k+1);k++}
