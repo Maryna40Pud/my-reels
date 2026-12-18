@@ -6,7 +6,7 @@
 body{background:#ddd;font-family:Manrope,sans-serif;color:var(--navy)}
 section.p{width:1080px;position:relative;overflow:hidden;text-align:center;background:#dfeaf6 url(light_bg.png) no-repeat}
 .panel{position:absolute;left:110px;right:110px;z-index:1;border-radius:44px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.95);box-shadow:0 20px 60px rgba(40,70,120,.25)}
-.c{position:absolute;left:130px;right:130px;z-index:2;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.c{position:absolute;left:146px;right:146px;z-index:2;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
 .c>*{width:100%}
 .c>.pill{width:auto}
 .grp{width:100%}
@@ -26,11 +26,33 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 .cta{font-weight:700;color:var(--navy)}
 .cta em{font-style:normal;color:var(--red)}
 .sh{}
+.c{z-index:4}
+.frame{position:absolute;left:104px;right:104px;z-index:2;border:18px solid #fff;border-radius:54px;filter:url(#snowy) drop-shadow(0 3px 8px rgba(60,100,160,.35));pointer-events:none}
+.frame2{position:absolute;left:128px;right:128px;z-index:2;border:2px dashed rgba(192,38,45,.45);border-radius:34px;pointer-events:none}
+.flakes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.flakes span{position:absolute;color:#fff;line-height:1;text-shadow:0 0 6px rgba(120,160,220,.9),0 0 2px rgba(80,120,190,.8);transform:translate(-50%,-50%)}
+.holly{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="snowy" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+ <symbol id="hol" viewBox="0 0 160 110">
+  <path d="M80 60C60 30 30 22 6 30c14 6 16 18 12 28 12-6 22 0 26 10 6-10 22-14 36-8z" fill="#2f7a3a" stroke="#1f5a28" stroke-width="2"/>
+  <path d="M80 60c20-30 50-38 74-30-14 6-16 18-12 28-12-6-22 0-26 10-6-10-22-14-36-8z" fill="#3a8a44" stroke="#1f5a28" stroke-width="2"/>
+  <path d="M80 62C70 80 62 92 60 106c10-8 18-10 28-6-2-14 0-26-8-38z" fill="#2f7a3a" stroke="#1f5a28" stroke-width="2"/>
+  <circle cx="72" cy="60" r="11" fill="#d22630"/><circle cx="90" cy="56" r="11" fill="#c0202a"/><circle cx="82" cy="72" r="11" fill="#e0353e"/>
+  <circle cx="69" cy="56" r="3" fill="#fff" opacity=".7"/><circle cx="87" cy="52" r="3" fill="#fff" opacity=".7"/><circle cx="79" cy="68" r="3" fill="#fff" opacity=".7"/>
+ </symbol></defs></svg>
+
 
 <!-- 4:5 -->
 <section class="p" style="height:1350px;background-size:1080px auto;background-position:0 -420px">
  <div class="panel" style="top:50px;height:1070px"></div>
+ <div class="frame" style="top:44px;height:1082px"></div>
+ <div class="frame2" style="top:68px;height:1034px"></div>
+ <div class="flakes" data-t="44" data-h="1082"></div>
+ <svg class="holly" width="190" height="130" style="left:52px;top:-12px;transform:rotate(-28deg)"><use href="#hol"/></svg>
+ <svg class="holly" width="190" height="130" style="right:52px;top:1050px;transform:rotate(152deg)"><use href="#hol"/></svg>
+ 
  <div class="c sh" style="top:50px;height:1070px;padding:26px 0">
   <div class="grp"><div class="small" style="font-size:19px">група підтримки</div>
   <div class="brand" style="font-size:54px;margin-top:6px">«Дихай. Відчувай. Живи»</div></div>
@@ -50,6 +72,12 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
 <!-- 9:16 -->
 <section class="p" style="height:1920px;background-size:1080px 1920px">
  <div class="panel" style="top:150px;height:1320px"></div>
+ <div class="frame" style="top:144px;height:1332px"></div>
+ <div class="frame2" style="top:168px;height:1284px"></div>
+ <div class="flakes" data-t="144" data-h="1332"></div>
+ <svg class="holly" width="190" height="130" style="left:52px;top:88px;transform:rotate(-28deg)"><use href="#hol"/></svg>
+ <svg class="holly" width="190" height="130" style="right:52px;top:1400px;transform:rotate(152deg)"><use href="#hol"/></svg>
+ 
  <div class="c sh" style="top:150px;height:1320px;padding:34px 0">
   <div class="grp"><div class="small" style="font-size:21px">група підтримки</div>
   <div class="brand" style="font-size:60px;margin-top:8px">«Дихай. Відчувай. Живи»</div></div>
@@ -65,4 +93,13 @@ section.p{width:1080px;position:relative;overflow:hidden;text-align:center;backg
   <div class="cta" style="font-size:24px;line-height:1.55">Посилання на Zoom — <em>у пості в профілі</em><br>З запитаннями — <em>у директ</em> або <em>в коментарі</em> ♡</div>
  </div>
 </section>
+<script>
+let sd=5;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
+document.querySelectorAll('.flakes').forEach(f=>{const T=+f.dataset.t,H=+f.dataset.h,L=104,W=872;
+ const pts=[];for(let k=0;k<46;k++){const side=Math.floor(rr()*4),u=rr();let x,y;
+  if(side==0){x=L+u*W;y=T}else if(side==1){x=L+u*W;y=T+H}else if(side==2){x=L;y=T+u*H}else{x=L+W;y=T+u*H}
+  x+= (rr()-.5)*16; y+=(rr()-.5)*16;
+  const e=document.createElement('span');e.textContent=rr()<.5?'❄':'❅';const z=14+rr()*rr()*30;
+  e.style.cssText=`left:${x}px;top:${y}px;font-size:${z}px;opacity:${.75+rr()*.25}`;f.appendChild(e)}});
+</script>
 </body></html>
