@@ -1,0 +1,143 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;600;700;800&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--navy:#1b2f55;--red:#c0262d;--soft:#3d5378}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;font-family:Manrope,sans-serif;color:var(--navy)}
+section.p{width:1080px;position:relative;overflow:hidden;text-align:center;background:#1a1410 url(xmas_bg.png) no-repeat}
+.panel{position:absolute;left:110px;right:110px;z-index:1;border-radius:44px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.95);box-shadow:0 20px 60px rgba(40,70,120,.25)}
+.c{position:absolute;left:146px;right:146px;z-index:2;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.c>*{width:100%}
+.c>.pill{width:auto}
+.grp{width:100%}
+.small{font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+.brand{font-family:"Marck Script",cursive;color:var(--navy);line-height:1}
+.pill{display:inline-block;background:var(--red);color:#fff;font-weight:800;letter-spacing:.12em;border-radius:999px;box-shadow:0 8px 20px rgba(192,38,45,.35)}
+.big{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--navy);line-height:.9;letter-spacing:.01em}
+.date{font-family:"Marck Script",cursive;color:var(--red);line-height:1}
+.when{font-weight:800;color:var(--navy)}
+.when span{color:var(--soft);font-weight:600}
+.sep{color:var(--red);letter-spacing:.5em}
+.hosts{display:flex;gap:14px}
+.h{flex:1;background:rgba(255,255,255,.75);border:1.5px solid rgba(192,38,45,.3);border-radius:22px}
+.h .t{font-size:.7em;letter-spacing:.24em;font-weight:800;color:var(--red);text-transform:uppercase}
+.h .n{font-family:"Marck Script",cursive;color:var(--navy);line-height:1.05}
+.h .r{color:var(--soft);font-weight:600;line-height:1.35}
+.cta{font-weight:700;color:var(--navy)}
+.cta em{font-style:normal;color:var(--red)}
+.sh{}
+.c{z-index:4}
+.frame{position:absolute;left:104px;right:104px;z-index:2;border:18px solid #fff;border-radius:54px;filter:url(#snowy) drop-shadow(0 3px 8px rgba(60,100,160,.35));pointer-events:none}
+.frame2{position:absolute;left:128px;right:128px;z-index:2;border:2px dashed rgba(192,38,45,.45);border-radius:34px;pointer-events:none}
+.flakes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.flakes span{position:absolute;color:#fff;line-height:1;text-shadow:0 0 6px rgba(120,160,220,.9),0 0 2px rgba(80,120,190,.8);transform:translate(-50%,-50%)}
+.edge{position:absolute;inset:56px;border-radius:74px;z-index:6;pointer-events:none;box-shadow:0 0 0 140px #fdfefe,inset 0 0 36px rgba(110,155,215,.6),0 0 0 3px rgba(150,190,235,.0);filter:url(#snowy)}
+.edge2{position:absolute;inset:12px;border-radius:96px;z-index:7;pointer-events:none;border:2.5px solid rgba(120,165,225,.65)}
+.eflakes{position:absolute;inset:0;z-index:8;pointer-events:none}
+.eflakes span{position:absolute;line-height:1;color:#fff;text-shadow:0 0 1px rgba(70,120,190,.9),0 0 3px rgba(90,140,210,.85),0 0 7px rgba(110,160,225,.7);transform:translate(-50%,-50%)}
+.corner{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(30,40,60,.25))}
+.holly{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+
+body.transp .panel{background:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);border-color:rgba(255,255,255,.8)}
+body.transp .c,body.nopanel .c{text-shadow:0 0 10px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.85),0 0 3px #fff}
+body.transp .h{background:rgba(255,255,255,.6)}
+body.nopanel .panel{display:none}
+body .c .pill{text-shadow:none}
+body.nopanel .h{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .cta{background:rgba(255,255,255,.62);border-radius:22px;padding:10px 0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .when,body.transp .when{text-shadow:0 0 8px #fff,0 0 16px #fff,0 0 24px rgba(255,255,255,.9)}
+
+/* dark theme */
+.panel{background:rgba(10,20,45,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);border:2px solid rgba(244,201,122,.5);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.c{text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.small{color:#f6d9c4}
+.brand{color:#f4c97a}
+.big{color:#fff;text-shadow:0 0 24px rgba(255,214,150,.45),0 3px 10px rgba(0,0,0,.6)}
+.date{color:#f4c97a}
+.when{color:#fff}.when span{color:#f1dcc0}
+.sep{color:#f4c97a}
+.h{background:rgba(255,246,230,.1);border-color:rgba(244,201,122,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.h .n{color:#fff}.h .r{color:#f1dcc0}
+.cta{color:#fff}.cta em{color:#f4c97a}
+.pill{border:2px solid rgba(255,220,170,.55);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.corner{filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+
+body.nopanel .c{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 24px rgba(0,0,0,.6)}
+body.nopanel .h{background:rgba(10,20,45,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .cta{background:rgba(10,20,45,.55);border-radius:22px;padding:10px 0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.nopanel .when{text-shadow:0 2px 8px #000,0 0 18px rgba(0,0,0,.8)}
+
+.big2{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.98}
+.sub{font-weight:600}
+.facts{display:flex;justify-content:center;gap:14px}
+.fact{border-radius:999px;font-weight:800;letter-spacing:.14em}
+.big2{color:#fff;text-shadow:0 0 24px rgba(255,214,150,.45),0 3px 10px rgba(0,0,0,.6)}.sub{color:#f1dcc0}
+.fact{color:#fff;background:rgba(10,20,45,.55);border:1.5px solid rgba(244,201,122,.6);text-shadow:none}
+body.nopanel .facts .fact{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="snowy" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+ <symbol id="hol" viewBox="0 0 160 110">
+  <path d="M80 60C60 30 30 22 6 30c14 6 16 18 12 28 12-6 22 0 26 10 6-10 22-14 36-8z" fill="#2f7a3a" stroke="#1f5a28" stroke-width="2"/>
+  <path d="M80 60c20-30 50-38 74-30-14 6-16 18-12 28-12-6-22 0-26 10-6-10-22-14-36-8z" fill="#3a8a44" stroke="#1f5a28" stroke-width="2"/>
+  <path d="M80 62C70 80 62 92 60 106c10-8 18-10 28-6-2-14 0-26-8-38z" fill="#2f7a3a" stroke="#1f5a28" stroke-width="2"/>
+  <circle cx="72" cy="60" r="11" fill="#d22630"/><circle cx="90" cy="56" r="11" fill="#c0202a"/><circle cx="82" cy="72" r="11" fill="#e0353e"/>
+  <circle cx="69" cy="56" r="3" fill="#fff" opacity=".7"/><circle cx="87" cy="52" r="3" fill="#fff" opacity=".7"/><circle cx="79" cy="68" r="3" fill="#fff" opacity=".7"/>
+ </symbol></defs></svg>
+
+
+<!-- 4:5 -->
+<section class="p" style="height:1350px;background-size:1080px auto;background-position:0 -150px">
+ <div class="edge"></div><div class="edge2"></div><div class="eflakes" data-h="1350"></div>
+ <div class="panel" style="top:88px;height:1030px"></div>
+ 
+ <div class="c sh" style="top:88px;height:1030px;padding:22px 0">
+  <div class="grp"><div class="small" style="font-size:19px">група підтримки</div>
+  <div class="brand" style="font-size:54px;margin-top:6px">«Дихай. Відчувай. Живи»</div></div>
+  <div class="pill" style="font-size:28px;padding:12px 30px">ПОЧАТОК РОБОТИ ГРУПИ</div>
+  <div class="grp"><div class="date" style="font-size:66px">8 січня</div>
+  <div class="when" style="font-size:28px;margin-top:4px;line-height:1.35">19:00 <span>за Києвом</span> · 18:00 <span>Польща, Німеччина</span></div>
+  <div class="sub" style="font-size:20px;margin-top:6px">далі — по п’ятницях, раз на два тижні</div></div>
+  <div class="big2" style="font-size:64px">Простір підтримки,<br>відновлення<br>і трансформації</div>
+  <div class="facts" style="font-size:22px"><span class="fact" style="padding:9px 22px">ZOOM</span><span class="fact" style="padding:9px 22px">3 ГОДИНИ</span><span class="fact" style="padding:9px 22px">2 ФАХІВЧИНІ</span></div>
+  <div class="hosts" style="font-size:18px">
+   <div class="h" style="padding:14px 8px"><div class="n" style="font-size:36px">Марина Сорокопуд</div><div class="r">гештальт-практикиня,<br>сімейна системна терапія,<br>ведуча груп підтримки</div></div>
+   <div class="h" style="padding:14px 8px"><div class="n" style="font-size:36px">Анна Терлецька</div><div class="r">психологиня,<br>гештальт-терапевтка,<br>сімейна системна терапевтка,<br>групова терапевтка</div></div>
+  </div>
+  <div class="cta" style="font-size:21px;line-height:1.5">За деталями та записом звертайтесь <em>у директ</em><br>або пишіть <em>у коментарях</em> ♡</div>
+ </div>
+</section>
+
+<!-- 9:16 -->
+<section class="p" style="height:1920px;background-size:1080px 1920px">
+ <div class="edge"></div><div class="edge2"></div><div class="eflakes" data-h="1920"></div>
+ <div class="panel" style="top:150px;height:1320px"></div>
+ 
+ <div class="c sh" style="top:150px;height:1320px;padding:34px 0">
+  <div class="grp"><div class="small" style="font-size:21px">група підтримки</div>
+  <div class="brand" style="font-size:60px;margin-top:6px">«Дихай. Відчувай. Живи»</div></div>
+  <div class="pill" style="font-size:31px;padding:14px 34px">ПОЧАТОК РОБОТИ ГРУПИ</div>
+  <div class="grp"><div class="date" style="font-size:84px">8 січня</div>
+  <div class="when" style="font-size:32px;margin-top:4px;line-height:1.35">19:00 <span>за Києвом</span> · 18:00 <span>Польща, Німеччина</span></div>
+  <div class="sub" style="font-size:23px;margin-top:6px">далі — по п’ятницях, раз на два тижні</div></div>
+  <div class="big2" style="font-size:76px">Простір підтримки,<br>відновлення<br>і трансформації</div>
+  <div class="facts" style="font-size:25px"><span class="fact" style="padding:11px 26px">ZOOM</span><span class="fact" style="padding:11px 26px">3 ГОДИНИ</span><span class="fact" style="padding:11px 26px">2 ФАХІВЧИНІ</span></div>
+  <div class="hosts" style="font-size:20px">
+   <div class="h" style="padding:18px 8px"><div class="n" style="font-size:38px">Марина Сорокопуд</div><div class="r">гештальт-практикиня,<br>сімейна системна терапія,<br>ведуча груп підтримки</div></div>
+   <div class="h" style="padding:18px 8px"><div class="n" style="font-size:38px">Анна Терлецька</div><div class="r">психологиня,<br>гештальт-терапевтка,<br>сімейна системна терапевтка,<br>групова терапевтка</div></div>
+  </div>
+  <div class="cta" style="font-size:24px;line-height:1.5">За деталями та записом звертайтесь <em>у директ</em><br>або пишіть <em>у коментарях</em> ♡</div>
+ </div>
+</section>
+<script>
+document.body.classList.add(location.search.slice(1)||'nopanel');
+document.querySelectorAll('.eflakes').forEach(f=>{const W=1080,H=+f.dataset.h,m=34,R=80,step=50;
+ const put=(x,y,k)=>{const e=document.createElement('span');e.textContent=k%2?'❅':'❄';e.style.cssText=`left:${x}px;top:${y}px;font-size:${k%2?22:30}px`;f.appendChild(e)};
+ let k=0;for(let x=m+R;x<=W-m-R;x+=step){put(x,m,k);put(x,H-m,k+1);k++}
+ for(let y=m+R;y<=H-m-R;y+=step){put(m,y,k);put(W-m,y,k+1);k++}
+ [[m+R,m+R],[W-m-R,m+R],[m+R,H-m-R],[W-m-R,H-m-R]].forEach(([cx,cy],i)=>{for(let a=0;a<=3;a++){const t=Math.PI*(1+ (i==1||i==3?0.5:0)) ;}});
+ const cs=[[m+R,m+R,Math.PI,1.5*Math.PI],[W-m-R,m+R,1.5*Math.PI,2*Math.PI],[W-m-R,H-m-R,0,.5*Math.PI],[m+R,H-m-R,.5*Math.PI,Math.PI]];
+ cs.forEach(([cx,cy,a0,a1])=>{for(let j=1;j<3;j++){const a=a0+(a1-a0)*j/3;put(cx+R*Math.cos(a),cy+R*Math.sin(a),j)}});
+});
+</script>
+</body></html>
